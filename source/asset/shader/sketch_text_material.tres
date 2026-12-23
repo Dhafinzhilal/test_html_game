@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b1gum0327ey5p"]
+
+[ext_resource type="Shader" uid="uid://b1sp03eovd3i1" path="res://source/asset/shader/sketch_text.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/hue_shift = 0.0
+shader_parameter/recolor = Color(1, 0.3, 0.3, 1)
+shader_parameter/recolor_amount = 0.0
+shader_parameter/amplitude = 1.0
+shader_parameter/frequency = 0.08
+shader_parameter/fps = 16.0

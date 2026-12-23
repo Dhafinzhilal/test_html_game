@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="GroupData" format=3]
+
+[ext_resource type="Script" path="res://script/global/group_data.gd" id="1_group"]
+[ext_resource type="Script" path="res://script/global/transition_config.gd" id="2_transition"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/tap_target.tscn" id="3_tap"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/dont_touch.tscn" id="4_dont"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/pick_star.tscn" id="5_pick"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/hold_it.tscn" id="6_hold"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/mash_it.tscn" id="7_mash"]
+[ext_resource type="PackedScene" path="res://source/scene/for_testing/microgame/tap_boss.tscn" id="8_boss"]
+
+[sub_resource type="Resource" id="Transition_1"]
+script = ExtResource("2_transition")
+kind = 4
+duration = 0.5
+
+[resource]
+script = ExtResource("1_group")
+id = &"placeholder"
+title = "Placeholder Test"
+kind = 2
+normal_games = Array[PackedScene]([ExtResource("3_tap"), ExtResource("4_dont"), ExtResource("5_pick"), ExtResource("6_hold")])
+special_games = Array[PackedScene]([ExtResource("7_mash")])
+boss = ExtResource("8_boss")
+normal_count = 5
+special_every = 4
+transition = SubResource("Transition_1")
+prep_color = Color(0.98, 0.96, 0.9, 1)
+prep_time = 1.4
+boss_prep_time = 2.0
+result_time = 0.7

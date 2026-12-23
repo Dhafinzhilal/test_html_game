@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dr01fogp4o25u"]
+
+[ext_resource type="Script" uid="uid://c6vhsm2qn7dfs" path="res://script/local/game_screen.gd" id="1_game"]
+[ext_resource type="Theme" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
+[ext_resource type="PackedScene" path="res://source/scene/control/objective_burst.tscn" id="4_burst"]
+[ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/for_testing/scene_test.tscn" id="5_interlude"]
+[ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
+
+[node name="Game" type="Control" unique_id=1092763277]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_game")
+group_end_path = "res://source/scene/for_testing/group_cleared.tscn"
+game_over_path = "res://source/scene/for_testing/game_over.tscn"
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1900260132]
+self_modulate = Color(0.98, 0.96, 0.9, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_paper")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stage" type="Control" parent="." unique_id=617088780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Hud" type="Control" parent="." unique_id=1478051395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RoundLabel" type="Label" parent="Hud" unique_id=1466853300]
+material = ExtResource("sketch_text")
+layout_mode = 0
+offset_left = 28.0
+offset_top = 14.0
+offset_right = 428.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 44
+text = "ROUND 1"
+
+[node name="SpeedLabel" type="Label" parent="Hud" unique_id=1514396790]
+material = ExtResource("sketch_text")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -228.0
+offset_top = 14.0
+offset_right = -28.0
+offset_bottom = 74.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 44
+text = "x1.00"
+horizontal_alignment = 2
+
+[node name="TimerBack" type="ColorRect" parent="Hud" unique_id=657039293]
+material = ExtResource("sketch_text")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 1.0
+anchor_right = 0.92
+anchor_bottom = 1.0
+offset_top = -44.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(1, 1, 1, 0.5)
+
+[node name="TimerFill" type="ColorRect" parent="Hud/TimerBack" unique_id=767804030]
+material = ExtResource("sketch_text")
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 20.0
+color = Color(0.443, 0.788, 0.922, 1)
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1982068339]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResultBurst" parent="." unique_id=1204495737 instance=ExtResource("4_burst")]
+layout_mode = 1
+
+[node name="Prep" type="Control" parent="." unique_id=1021609752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Interlude" parent="Prep" unique_id=154112535 instance=ExtResource("5_interlude")]
+layout_mode = 1
+interlude_mode = true
+
+[node name="KindLabel" type="Label" parent="Prep" unique_id=87127155]
+material = ExtResource("sketch_text")
+layout_mode = 0
+offset_left = 20.0
+offset_top = 232.0
+offset_right = 500.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0.85, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objective" parent="Prep" unique_id=1324180325 instance=ExtResource("4_burst")]
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -77.0
+offset_top = 285.0
+offset_right = 608.0
+offset_bottom = 525.0
+grow_horizontal = 1
+grow_vertical = 1
+font_size = 72
+outline_size = 12
+text_area = Vector2(0.66, 0.6)
+
+[node name="RoundTitle" type="Label" parent="Prep" unique_id=70106149]
+material = ExtResource("sketch_text")
+layout_mode = 0
+offset_left = 20.0
+offset_top = 535.0
+offset_right = 500.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 52
+text = "ROUND 1"
+horizontal_alignment = 1
+vertical_alignment = 1

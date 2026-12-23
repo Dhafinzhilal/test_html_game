@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bsvsyoarxetb0"]
+
+[ext_resource type="Script" uid="uid://dmvxfhbbe2ihn" path="res://script/local/bubble_chat.gd" id="1_bubble"]
+[ext_resource type="FontFile" uid="uid://b1vvvuwj0wgkk" path="res://source/asset/font/Okcok-Fixed.ttf" id="4_font"]
+[ext_resource type="Shader" uid="uid://b1sp03eovd3i1" path="res://source/asset/shader/sketch_text.gdshader" id="5_if532"]
+[ext_resource type="Texture2D" uid="uid://ditel6reqyfsx" path="res://source/asset/ui/bubble_brush.png" id="6_brush"]
+[ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="7_boil"]
+[ext_resource type="AudioStream" uid="uid://dno5us4rafl8q" path="res://source/asset/sfx/blip/blip.ogg" id="8_blip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_if532"]
+shader = ExtResource("5_if532")
+shader_parameter/hue_shift = 0.0
+shader_parameter/recolor = Color(1, 0.3, 0.3, 1)
+shader_parameter/recolor_amount = 0.0
+shader_parameter/amplitude = 0.8
+shader_parameter/frequency = 0.08
+shader_parameter/fps = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ow43h"]
+shader = ExtResource("5_if532")
+shader_parameter/hue_shift = 0.0
+shader_parameter/recolor = Color(1, 0.3, 0.3, 1)
+shader_parameter/recolor_amount = 0.0
+shader_parameter/amplitude = 1.0
+shader_parameter/frequency = 0.08
+shader_parameter/fps = 16.0
+
+[node name="BubbleChat" type="Control" unique_id=484742389]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 212.0
+offset_bottom = 123.0
+pivot_offset = Vector2(90, 235)
+mouse_filter = 2
+script = ExtResource("1_bubble")
+font = ExtResource("4_font")
+blip_sounds = Array[AudioStream]([ExtResource("8_blip")])
+
+[node name="Fill" type="Polygon2D" parent="." unique_id=2010512628]
+material = ExtResource("7_boil")
+polygon = PackedVector2Array(27.999998, 6, 47.5, 6, 67, 6, 86.5, 6, 106, 6, 125.5, 6, 145, 6, 164.5, 6, 184, 6, 189.69402, 6.749632, 195, 8.947441, 199.55635, 12.443651, 203.05255, 17, 205.25037, 22.30598, 206, 28, 206, 50.333336, 206, 72.66667, 206, 95, 205.25037, 100.694016, 203.05255, 106, 199.55635, 110.55635, 195, 114.05256, 189.69402, 116.25037, 184, 117, 166, 117, 148, 117, 130, 117, 112, 117, 108.333336, 136.66667, 104.666664, 156.33334, 101, 176, 97.333336, 195.66667, 93.66667, 215.33333, 90, 235, 86.333336, 215.33333, 82.666664, 195.66666, 79, 176, 75.333336, 156.33333, 71.66667, 136.66667, 68, 117, 48, 117, 27.999998, 117, 22.30598, 116.25037, 17, 114.05256, 12.443651, 110.55635, 8.947441, 106, 6.749632, 100.69402, 6, 95, 6, 72.666664, 6, 50.333332, 6, 27.999998, 6.749632, 22.30598, 8.947441, 17, 12.443649, 12.443652, 17.000002, 8.947441, 22.305983, 6.74963)
+
+[node name="Outline" type="Line2D" parent="." unique_id=1743234131]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_if532")
+points = PackedVector2Array(27.999998, 6, 47.5, 6, 67, 6, 86.5, 6, 106, 6, 125.5, 6, 145, 6, 164.5, 6, 184, 6, 189.69402, 6.749632, 195, 8.947441, 199.55635, 12.443651, 203.05255, 17, 205.25037, 22.30598, 206, 28, 206, 50.333336, 206, 72.66667, 206, 95, 205.25037, 100.694016, 203.05255, 106, 199.55635, 110.55635, 195, 114.05256, 189.69402, 116.25037, 184, 117, 166, 117, 148, 117, 130, 117, 112, 117, 108.333336, 136.66667, 104.666664, 156.33334, 101, 176, 97.333336, 195.66667, 93.66667, 215.33333, 90, 235, 86.333336, 215.33333, 82.666664, 195.66666, 79, 176, 75.333336, 156.33333, 71.66667, 136.66667, 68, 117, 48, 117, 27.999998, 117, 22.30598, 116.25037, 17, 114.05256, 12.443651, 110.55635, 8.947441, 106, 6.749632, 100.69402, 6, 95, 6, 72.666664, 6, 50.333332, 6, 27.999998, 6.749632, 22.30598, 8.947441, 17, 12.443649, 12.443652, 17.000002, 8.947441, 22.305983, 6.74963)
+closed = true
+width = 22.0
+default_color = Color(0, 0, 0, 1)
+texture = ExtResource("6_brush")
+texture_mode = 1
+joint_mode = 2
+round_precision = 6
+
+[node name="Label" type="Label" parent="." unique_id=1014324243]
+material = SubResource("ShaderMaterial_ow43h")
+layout_mode = 0
+offset_left = 46.0
+offset_top = 36.0
+offset_right = 166.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.35)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 36
+text = "Hello!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TailPoint" type="Marker2D" parent="." unique_id=97090190]
+position = Vector2(90, 235)
