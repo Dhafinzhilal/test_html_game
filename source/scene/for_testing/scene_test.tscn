@@ -306,6 +306,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="Stage" type="Node2D" parent="." unique_id=603991157]
+position = Vector2(-22, 0)
 
 [node name="Rig" type="Node2D" parent="Stage" unique_id=1018894823]
 scale = Vector2(2.1, 2.1)
