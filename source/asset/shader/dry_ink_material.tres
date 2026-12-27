@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0yaljfhq0idq"]
+
+[ext_resource type="Shader" uid="uid://chnhc5jwtvf2k" path="res://source/asset/shader/dry_ink.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/hue_shift = 0.0
+shader_parameter/recolor = Color(1, 0.3, 0.3, 1)
+shader_parameter/recolor_amount = 0.0
+shader_parameter/amplitude = 0.8
+shader_parameter/frequency = 0.08
+shader_parameter/fps = 8.0
+shader_parameter/dryness = 0.35
+shader_parameter/grain_scale = 0.55
+shader_parameter/edge_roughness = 0.35
+shader_parameter/edge_scale = 0.12
+shader_parameter/softness = 0.12
+shader_parameter/streak_along = 0.45
+shader_parameter/streak_across = 7.0
+shader_parameter/streak_mix = 0.7

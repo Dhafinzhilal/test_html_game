@@ -36,18 +36,29 @@ const CORNER_RADIUS := 26.0
 		wobble = value
 		_rebuild()
 
+@export var scribble := true:
+	set(value):
+		scribble = value
+		_rebuild()
+@export_range(0.0, 1.0, 0.01) var scribble_base := 0.45:
+	set(value):
+		scribble_base = value
+		_rebuild()
+
 var _fill: Polygon2D
+var _scribble: ScribbleFill
 var _line: Line2D
 
 func _ready() -> void:
 	_fill = Polygon2D.new()
 	_fill.material = SketchStyle.MATERIAL
 	add_child(_fill)
+	_scribble = ScribbleFill.new()
+	_scribble.material = SketchStyle.MATERIAL
+	add_child(_scribble)
 	_line = Line2D.new()
-	_line.material = SketchStyle.MATERIAL
-	_line.texture = SketchStyle.BRUSH
+	_line.material = SketchStyle.INK_MATERIAL
 	_line.texture_mode = Line2D.LINE_TEXTURE_TILE
-	_line.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	_line.joint_mode = Line2D.LINE_JOINT_ROUND
 	_line.round_precision = 6
 	_line.closed = true
@@ -68,6 +79,11 @@ func _rebuild() -> void:
 	var points := _points()
 	_fill.polygon = points
 	_fill.color = fill_color
+	_scribble.visible = scribble
+	if scribble:
+		_fill.color.a = fill_color.a * scribble_base
+		_scribble.tint = fill_color
+		_scribble.set_polygon(points)
 	_line.points = points
 	_line.default_color = outline_color
 	_line.width = outline_width

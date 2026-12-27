@@ -2,7 +2,7 @@ class_name SketchStyle
 extends RefCounted
 
 const FONT: Font = preload("res://source/asset/font/Okcok-Fixed.ttf")
-const BRUSH: Texture2D = preload("res://source/asset/ui/bubble_brush.png")
+const INK_MATERIAL: Material = preload("res://source/asset/shader/dry_ink_material.tres")
 const MATERIAL: Material = preload("res://source/asset/shader/sketch_text_material.tres")
 
 const PAPER := Color(0.98, 0.96, 0.9)

@@ -71,6 +71,17 @@ Changes:   converted from WAV to OGG Vorbis (quality 4), file names lower-cased 
 Credit:    none required
 
 
+2.4 Background music
+--------------------
+File:      source/asset/music/hamster_haven.ogg
+Title:     Hamster Haven
+Author:    Aila Scott, https://ailascott.com
+Source:    FREE TO USE GAME MUSIC pack (FREE TO USE GAME MUSIC.zip)
+Licence:   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes:   cut to the first 26.67 seconds (10 bars) for looping, 5 ms fade at the end, converted from WAV to OGG Vorbis
+Credit:    required: Hamster Haven (c) 2024 by Aila Scott is licensed under CC BY 4.0
+
+
 3. ART
 ======
 
@@ -90,6 +101,16 @@ Licence:   original work, no third-party material
 Changes:   burst.png and hearts.png are plain copies of burst_test.png and hearts.png from source/asset/for_testing.
            bubble.png is a copy of source/asset/for_testing/sign_text.png with the pole removed, the interior filled white and the image cropped
 Credit:    none required
+
+3.2b Scribble fill strokes
+--------------------------
+Files:     source/asset/ui/scribble/stroke_00.png to stroke_09.png
+Source:    "100 grunge brushstrokes and splatters set" (grunge_brushes.zip, increased_opacity folder)
+Author:    kbmsfx (OpenGameArt)
+URL:       https://opengameart.org/content/100-grunge-brushstrokes-and-splatters-set
+Licence:   CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+Changes:   10 strokes selected, cropped to their bounding box, rotated so the long side is horizontal, resized to at most 192 px and recoloured white (alpha kept)
+Credit:    not required; given anyway: Brush strokes: kbmsfx (OpenGameArt, CC0)
 
 3.3 Paper texture
 -----------------
