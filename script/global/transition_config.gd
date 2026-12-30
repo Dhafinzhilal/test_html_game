@@ -1,13 +1,26 @@
+@tool
 class_name TransitionConfig
 extends Resource
 
 enum Kind { INSTANT, FADE, SLIDE, CUSTOM, DYNAMIC_FADE, DYNAMIC_SLIDE }
+
+const SHOW_IF := {
+	"kind": {
+		"color": [Kind.FADE, Kind.SLIDE],
+		"duration": [Kind.FADE, Kind.SLIDE, Kind.DYNAMIC_FADE, Kind.DYNAMIC_SLIDE],
+		"direction": [Kind.SLIDE, Kind.DYNAMIC_SLIDE],
+		"custom_scene": [Kind.CUSTOM],
+	},
+}
 
 @export var kind := Kind.FADE
 @export var color := Color.BLACK
 @export var duration := 0.35
 @export var direction := Vector2.RIGHT
 @export var custom_scene: PackedScene
+
+func _validate_property(property: Dictionary) -> void:
+	InspectorFilter.apply(self, property, SHOW_IF)
 
 static func instant() -> TransitionConfig:
 	var config := TransitionConfig.new()

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="AtlasPreset" format=3 uid="uid://ctogot2cgc6hn"]
+
+[ext_resource type="Script" uid="uid://3vlbuyfqx01t" path="res://script/global/atlas_preset.gd" id="1_preset"]
+[ext_resource type="Script" uid="uid://c1mfjtg2jb61u" path="res://script/global/atlas_part.gd" id="2_part"]
+[ext_resource type="Texture2D" uid="uid://b0yy3arwoo0jr" path="res://source/asset/story_group/tutorial/introduction_2.png" id="3_texture"]
+
+[sub_resource type="Resource" id="Part_clap_1"]
+script = ExtResource("2_part")
+part_name = "clap_1"
+region = Rect2(17, 19, 60, 96)
+
+[sub_resource type="Resource" id="Part_clap_2"]
+script = ExtResource("2_part")
+part_name = "clap_2"
+region = Rect2(100, 16, 60, 96)
+
+[sub_resource type="Resource" id="Part_clap_3"]
+script = ExtResource("2_part")
+part_name = "clap_3"
+region = Rect2(179, 16, 60, 96)
+
+[sub_resource type="Resource" id="Part_cycle"]
+script = ExtResource("2_part")
+part_name = "cycle"
+region = Rect2(15, 143, 79, 89)
+
+[sub_resource type="Resource" id="Part_gamepad"]
+script = ExtResource("2_part")
+part_name = "gamepad"
+region = Rect2(95, 129, 92, 102)
+
+[sub_resource type="Resource" id="Part_question"]
+script = ExtResource("2_part")
+part_name = "question"
+region = Rect2(191, 135, 48, 94)
+
+[resource]
+script = ExtResource("1_preset")
+texture = ExtResource("3_texture")
+parts = Array[ExtResource("2_part")]([SubResource("Part_clap_1"), SubResource("Part_clap_2"), SubResource("Part_clap_3"), SubResource("Part_cycle"), SubResource("Part_gamepad"), SubResource("Part_question")])

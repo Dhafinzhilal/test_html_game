@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://del4lsrqrknte"]
+
+[ext_resource type="Shader" uid="uid://bkc2fhmjiq3wk" path="res://source/asset/shader/ink_on_white.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/ink_color = Color(1, 1, 1, 1)
+shader_parameter/white_cut = 0.04
+shader_parameter/amplitude = 0.002
+shader_parameter/frequency = 24.0
+shader_parameter/fps = 16.0

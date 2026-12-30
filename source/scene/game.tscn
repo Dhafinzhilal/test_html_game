@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://dr01fogp4o25u"]
 
 [ext_resource type="Script" uid="uid://c6vhsm2qn7dfs" path="res://script/local/game_screen.gd" id="1_game"]
-[ext_resource type="Theme" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
+[ext_resource type="Theme" uid="uid://hevyufc73vtb" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
-[ext_resource type="PackedScene" path="res://source/scene/control/objective_burst.tscn" id="4_burst"]
-[ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/for_testing/scene_test.tscn" id="5_interlude"]
+[ext_resource type="PackedScene" uid="uid://dcx8h0tbewqds" path="res://source/scene/control/objective_burst.tscn" id="4_burst"]
+[ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/story_group/tutorial/scene_test.tscn" id="5_interlude"]
+[ext_resource type="Script" uid="uid://e8oyy5qxb0d0" path="res://script/local/game_sandbox.gd" id="sandbox_script"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
 
 [node name="Game" type="Control" unique_id=1092763277]
@@ -16,10 +17,13 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_game")
-group_end_path = "res://source/scene/for_testing/group_cleared.tscn"
-game_over_path = "res://source/scene/for_testing/game_over.tscn"
+group_end_path = "res://source/scene/menu/group_cleared.tscn"
+game_over_path = "res://source/scene/menu/game_over.tscn"
 
-[node name="Paper" type="TextureRect" parent="." unique_id=1900260132]
+[node name="Sandbox" type="Node" parent="." unique_id=822453302]
+script = ExtResource("sandbox_script")
+
+[node name="BGPaper" type="TextureRect" parent="." unique_id=1900260132]
 self_modulate = Color(0.98, 0.96, 0.9, 1)
 layout_mode = 1
 anchors_preset = 15

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bp3l4tbdt2k3l"]
 
-[sub_resource type="Shader" id="Shader_5fwjw"]
+[sub_resource type="Shader" id="Shader_0u6c5"]
 code = "shader_type canvas_item;
 
 #include \"res://source/asset/shader/recolor.gdshaderinc\"
@@ -24,7 +24,7 @@ void fragment() {
 "
 
 [resource]
-shader = SubResource("Shader_5fwjw")
+shader = SubResource("Shader_0u6c5")
 shader_parameter/hue_shift = 0.0
 shader_parameter/recolor = Color(1, 0.3, 0.3, 1)
 shader_parameter/recolor_amount = 0.0

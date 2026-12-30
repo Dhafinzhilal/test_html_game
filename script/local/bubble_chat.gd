@@ -18,6 +18,55 @@ const BORDER_HALF := 6.0
 const PATH_STEP := 18.0
 const ARC_STEPS := 6
 
+const MOVES := [Anim.POP, Anim.FADE, Anim.SLIDE]
+const SHOW_IF := {
+	"appear_style": {
+		"appear_duration": MOVES,
+		"appear_trans": MOVES,
+		"appear_ease": MOVES,
+		"appear_fps": MOVES,
+		"appear_from_scale": [Anim.POP],
+		"scale_from_tip": [Anim.POP],
+		"appear_slide": [Anim.SLIDE],
+	},
+	"exit_style": {
+		"exit_duration": MOVES,
+		"appear_trans": MOVES,
+		"appear_ease": MOVES,
+		"appear_fps": MOVES,
+		"appear_from_scale": [Anim.POP],
+		"scale_from_tip": [Anim.POP],
+		"appear_slide": [Anim.SLIDE],
+	},
+	"auto_size": {
+		"min_box_size": [true],
+	},
+	"scribble": {
+		"scribble_base": [true],
+		"scribble_density": [true],
+		"scribble_length": [true],
+	},
+	"typewriter": {
+		"chars_per_second": [true],
+	},
+	"blip_mode": {
+		"blip_every_chars": [Blip.FOLLOW_TEXT],
+		"blip_interval": [Blip.INTERVAL],
+	},
+	"advance_mode": {
+		"auto_delay": [Advance.AUTO, Advance.BOTH],
+	},
+	"placement": {
+		"min_tail_length": [Place.TAIL_POINT],
+		"above_gap": [Place.ABOVE],
+		"above_shift": [Place.ABOVE],
+		"side_gap": [Place.LEFT, Place.RIGHT],
+		"side_shift": [Place.LEFT, Place.RIGHT],
+		"side_tip_offset": [Place.LEFT, Place.RIGHT],
+		"screen_margin": [Place.TAIL_POINT, Place.ABOVE, Place.LEFT, Place.RIGHT],
+	},
+}
+
 @export_group("Text")
 @export_multiline var text := "Hello!"
 @export var font: Font
@@ -41,6 +90,12 @@ const ARC_STEPS := 6
 @export var padding := Vector2(46.0, 36.0)
 @export var bubble_color := Color.WHITE
 @export var outline_color := Color.BLACK
+
+@export_group("Sketch Fill")
+@export var scribble := true
+@export_range(0.0, 1.0, 0.01) var scribble_base := 0.3
+@export_range(0.2, 5.0, 0.05) var scribble_density := 2.5
+@export_range(20.0, 220.0, 1.0) var scribble_length := 80.0
 
 @export_group("Tail")
 @export var tail_width := 44.0
@@ -94,6 +149,7 @@ const ARC_STEPS := 6
 @onready var _label: Label = $Label
 @onready var _point: Marker2D = $TailPoint
 
+var _scribble: ScribbleFill
 var _active := false
 var _revealing := false
 var _line_id := 0
@@ -109,6 +165,9 @@ var _styled_font: Font
 var _style_key := ""
 var _blip_player: AudioStreamPlayer
 var _blip_clock := 0.0
+
+func _validate_property(property: Dictionary) -> void:
+	InspectorFilter.apply(self, property, SHOW_IF)
 
 func _ready() -> void:
 	_base_font = _unwrap(font if font else _label.get_theme_font("font"))
@@ -235,9 +294,23 @@ func _apply() -> void:
 	_label.position = Vector2(padding.x, maxf((size.y - content.y) * 0.5, 0.0))
 	_label.size = Vector2(label_width, content.y)
 	_fill.color = bubble_color
+	if not _scribble:
+		_add_scribble()
+	_scribble.visible = scribble
+	if scribble:
+		_fill.color.a *= scribble_base
+		_scribble.tint = bubble_color
+		_scribble.opacity = bubble_color.a
+		_scribble.density = scribble_density
+		_scribble.stroke_length = scribble_length
 	_outline.default_color = outline_color
 	pivot_offset = _pivot()
 	_update_shape()
+
+func _add_scribble() -> void:
+	_scribble = ScribbleFill.new()
+	_scribble.material = _fill.material
+	_fill.add_sibling(_scribble)
 
 func _place() -> void:
 	if not _has_target():
@@ -330,6 +403,7 @@ func _update_shape() -> void:
 			path.append(corners[next] + Vector2.from_angle(angle) * radius)
 	_outline.points = path
 	_fill.polygon = path
+	_scribble.set_polygon(path)
 
 func _tail_side(rect: Rect2) -> int:
 	var delta := _tip_local() - rect.get_center()

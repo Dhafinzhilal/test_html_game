@@ -1,3 +1,4 @@
+@tool
 class_name SketchShape
 extends Node2D
 
@@ -6,6 +7,16 @@ enum Kind { CIRCLE, RECT, STAR }
 const CIRCLE_STEPS := 36
 const CORNER_STEPS := 6
 const CORNER_RADIUS := 26.0
+
+const SHOW_IF := {
+	"kind": {
+		"radius": [Kind.CIRCLE, Kind.STAR],
+		"half_size": [Kind.RECT],
+	},
+	"scribble": {
+		"scribble_base": [true],
+	},
+}
 
 @export var kind := Kind.CIRCLE:
 	set(value):
@@ -49,7 +60,12 @@ var _fill: Polygon2D
 var _scribble: ScribbleFill
 var _line: Line2D
 
+func _validate_property(property: Dictionary) -> void:
+	InspectorFilter.apply(self, property, SHOW_IF)
+
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	_fill = Polygon2D.new()
 	_fill.material = SketchStyle.MATERIAL
 	add_child(_fill)

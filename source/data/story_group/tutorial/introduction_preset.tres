@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="AtlasPreset" format=3 uid="uid://5gff3s3gke7g"]
+
+[ext_resource type="Script" uid="uid://3vlbuyfqx01t" path="res://script/global/atlas_preset.gd" id="1_preset"]
+[ext_resource type="Script" uid="uid://c1mfjtg2jb61u" path="res://script/global/atlas_part.gd" id="2_part"]
+[ext_resource type="Texture2D" uid="uid://b75n1vbibw3to" path="res://source/asset/story_group/tutorial/introduction.png" id="3_texture"]
+
+[sub_resource type="Resource" id="Part_run_1"]
+script = ExtResource("2_part")
+part_name = "run_1"
+region = Rect2(5, 20, 60, 90)
+
+[sub_resource type="Resource" id="Part_run_2"]
+script = ExtResource("2_part")
+part_name = "run_2"
+region = Rect2(77, 20, 60, 90)
+
+[sub_resource type="Resource" id="Part_run_3"]
+script = ExtResource("2_part")
+part_name = "run_3"
+region = Rect2(143, 20, 60, 90)
+
+[sub_resource type="Resource" id="Part_flag"]
+script = ExtResource("2_part")
+part_name = "flag"
+region = Rect2(16, 139, 74, 86)
+
+[sub_resource type="Resource" id="Part_dice"]
+script = ExtResource("2_part")
+part_name = "dice"
+region = Rect2(98, 142, 75, 74)
+
+[sub_resource type="Resource" id="Part_clock"]
+script = ExtResource("2_part")
+part_name = "clock"
+region = Rect2(185, 137, 65, 82)
+
+[resource]
+script = ExtResource("1_preset")
+texture = ExtResource("3_texture")
+parts = Array[ExtResource("2_part")]([SubResource("Part_run_1"), SubResource("Part_run_2"), SubResource("Part_run_3"), SubResource("Part_flag"), SubResource("Part_dice"), SubResource("Part_clock")])

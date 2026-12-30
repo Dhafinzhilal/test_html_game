@@ -9,8 +9,9 @@ PORTAL CREDIT LINES (paste into the game description)
 Font: Gloria Hallelujah by Kimberly Geswein (SIL OFL 1.1)
 Sound: "Slide whistle down 01" by Joe DeShon (Freesound), CC BY 3.0, modified (trimmed, reversed, time-stretched)
 Texture: designed by benzoix - Magnific.com (https://www.magnific.com)
+Music: Hamster Haven (c) 2024 by Aila Scott is licensed under CC BY 4.0
 
-Not credited because they need no attribution: Okcok font (Public Domain), the sound effects pack (CC0), the hand-drawn art and the shaders (original work).
+Not credited because they need no attribution: Okcok font (Public Domain), the sound effects pack (CC0), the game music "Wacky Wobblings" (CC0), the hand-drawn art and the shaders (original work).
 
 
 1. FONTS
@@ -71,6 +72,15 @@ Changes:   converted from WAV to OGG Vorbis (quality 4), file names lower-cased 
 Credit:    none required
 
 
+2.3b Party blower
+-----------------
+File:      source/asset/sfx/party/party_blower.ogg
+Original:  "Party Blower Sounds" by funisfun8 (Freesound, sound id 332172)
+Licence:   CC0 1.0 (public domain), https://creativecommons.org/publicdomain/zero/1.0/ (read on the Freesound page)
+Source:    https://freesound.org/s/332172/
+Changes:   one blow (about 1 second) cut from the Freesound preview file, converted to mono, volume lowered, short fade at the end
+Credit:    none required
+
 2.4 Background music
 --------------------
 File:      source/asset/music/hamster_haven.ogg
@@ -81,13 +91,23 @@ Licence:   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes:   cut to the first 26.67 seconds (10 bars) for looping, 5 ms fade at the end, converted from WAV to OGG Vorbis
 Credit:    required: Hamster Haven (c) 2024 by Aila Scott is licensed under CC BY 4.0
 
+File:      source/asset/music/wacky_wobblings.ogg
+Title:     Wacky Wobblings
+Author:    Fupi (OpenGameArt)
+Source:    https://opengameart.org/content/wacky-wobblings
+Licence:   CC0 1.0 (public domain), as confirmed by the project owner on the source page
+Changes:   wackywobblingsintro.ogg and wackywobblings.ogg joined into one OGG; loops from the end of the intro.
+           wacky_wobblings_cues.ogg is the same song rearranged into short cues with tools/make_music_cues.py
+Credit:    none required
+
 
 3. ART
 ======
 
-3.1 Test art
-------------
-Files:     source/asset/for_testing/body.png, faces.png, hands.png, hearts.png, burst_test.png, sign_text.png
+3.1 Character and tutorial art
+------------------------------
+Files:     source/asset/character/body.png, faces.png, hands.png, sign_text.png, source/asset/ui/hearts.png, source/asset/ui/burst_test.png,
+           source/asset/story_group/tutorial/introduction.png, introduction_2.png
 Author:    the project owner (hand-drawn in Procreate)
 Licence:   original work, no third-party material
 Changes:   paper background converted to transparency; text removed from sign_text.png and burst_test.png
@@ -95,11 +115,11 @@ Credit:    none required
 
 3.2 UI art
 ----------
-Files:     source/asset/ui/bubble.png, source/asset/ui/burst.png, source/asset/ui/hearts.png
+Files:     source/asset/ui/bubble.png, source/asset/ui/burst.png
 Author:    the project owner (hand-drawn in Procreate)
 Licence:   original work, no third-party material
-Changes:   burst.png and hearts.png are plain copies of burst_test.png and hearts.png from source/asset/for_testing.
-           bubble.png is a copy of source/asset/for_testing/sign_text.png with the pole removed, the interior filled white and the image cropped
+Changes:   burst.png is a plain copy of burst_test.png.
+           bubble.png is a copy of source/asset/character/sign_text.png with the pole removed, the interior filled white and the image cropped
 Credit:    none required
 
 3.2b Scribble fill strokes

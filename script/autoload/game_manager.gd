@@ -3,7 +3,9 @@ extends Node
 enum Mode { STORY, ENDLESS }
 enum Kind { ORDERED, PREGAME, NORMAL, SPECIAL, BOSS, ENDLESS }
 
+signal run_started
 signal round_ready(scene: PackedScene, kind: Kind, speed: float)
+signal speed_up(speed: float)
 signal lives_changed(lives: int)
 signal group_started(group: GroupData)
 signal group_cleared(group: GroupData)
@@ -14,13 +16,12 @@ const GROUP_PATHS: Array[String] = []
 const MAX_LIVES := 4
 const BOSS_PENALTY := 3
 const FIRST_BOSS_FLAG := "first_boss_cleared"
-const SPEED_STEP := 0.05
-const SPEED_MAX := 2.0
 
 var groups: Array[GroupData] = []
 var mode := Mode.STORY
 var lives := MAX_LIVES
 var wins := 0
+var speed := 1.0
 var keep_lives_display := false
 var round_number := 0
 var round_total := 0
@@ -29,6 +30,7 @@ var pending_group: GroupData
 
 var _queue: Array[Dictionary] = []
 var _current := {}
+var _endless_settings := GroupData.new()
 var _endless_pool := []
 var _endless_bag := []
 var _last_scene: PackedScene
@@ -39,6 +41,7 @@ func _ready() -> void:
 			groups.append(load(path))
 
 func start_run() -> void:
+	run_started.emit()
 	if mode == Mode.ENDLESS:
 		start_endless()
 	else:
@@ -66,6 +69,7 @@ func finish_story() -> void:
 func start_endless() -> void:
 	mode = Mode.ENDLESS
 	wins = 0
+	speed = 1.0
 	_set_lives(MAX_LIVES)
 	round_number = 0
 	round_total = 0
@@ -104,6 +108,7 @@ func _begin_group(group: GroupData) -> void:
 		return
 	current_group = group
 	wins = 0
+	speed = 1.0
 	_set_lives(MAX_LIVES)
 	_queue = _build_queue(group)
 	round_number = 0
@@ -142,7 +147,10 @@ func _next_round() -> void:
 		_current = _queue.pop_front()
 	if not _current.get("retry", false):
 		round_number += 1
-	var speed := 1.0 if _current.kind == Kind.ORDERED else _speed()
+	var next_speed := 1.0 if _current.kind == Kind.ORDERED else _speed()
+	if next_speed > speed:
+		speed_up.emit(next_speed)
+	speed = next_speed
 	round_ready.emit(_current.scene, _current.kind, speed)
 
 func _retry_current() -> void:
@@ -185,7 +193,11 @@ func _find_group(kind: GroupData.Kind) -> GroupData:
 	return null
 
 func _speed() -> float:
-	return minf(1.0 + wins * SPEED_STEP, SPEED_MAX)
+	var settings := _endless_settings if mode == Mode.ENDLESS else current_group
+	if settings.speed_up_every <= 0:
+		return 1.0
+	var steps := floori(float(round_number - 1) / settings.speed_up_every)
+	return minf(1.0 + steps * settings.speed_step, settings.speed_max)
 
 func _set_lives(value: int) -> void:
 	lives = value

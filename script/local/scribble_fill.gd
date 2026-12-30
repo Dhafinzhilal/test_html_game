@@ -1,3 +1,4 @@
+@tool
 class_name ScribbleFill
 extends Node2D
 
@@ -16,30 +17,44 @@ const STROKES: Array[Texture2D] = [
 
 @export var tint := Color(0.99, 0.86, 0.4):
 	set(value):
+		if tint == value:
+			return
 		tint = value
 		queue_redraw()
 @export_range(20.0, 220.0, 1.0) var stroke_length := 80.0:
 	set(value):
+		if stroke_length == value:
+			return
 		stroke_length = value
 		_mark_dirty()
 @export_range(0.2, 5.0, 0.05) var density := 2.5:
 	set(value):
+		if density == value:
+			return
 		density = value
 		_mark_dirty()
 @export_range(-90.0, 90.0, 1.0) var angle := -35.0:
 	set(value):
+		if angle == value:
+			return
 		angle = value
 		_mark_dirty()
 @export_range(0.0, 90.0, 1.0) var angle_jitter := 15.0:
 	set(value):
+		if angle_jitter == value:
+			return
 		angle_jitter = value
 		_mark_dirty()
 @export_range(0.1, 1.0, 0.01) var opacity := 0.6:
 	set(value):
+		if opacity == value:
+			return
 		opacity = value
 		_mark_dirty()
 @export var random_seed := 7:
 	set(value):
+		if random_seed == value:
+			return
 		random_seed = value
 		_mark_dirty()
 
@@ -48,6 +63,8 @@ var _strokes: Array[Dictionary] = []
 var _dirty := true
 
 func set_polygon(polygon: PackedVector2Array) -> void:
+	if _polygon == polygon:
+		return
 	_polygon = polygon
 	_mark_dirty()
 
