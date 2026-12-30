@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -16,7 +17,10 @@ OUT_ZIP = os.path.join(BUILD, "game_prod.zip")
 GODOT = os.environ.get("GODOT", "D:/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe")
 PRESET_NAME = "Web"
 ASSET_DIR = "source/asset"
-SKIP_DIRS = {".git", ".claude", "build"}
+SKIP_DIRS = {".git", ".claude", "build", "__pycache__"}
+CACHE = os.path.join(BUILD, "cache")
+MUSIC_CLOCK = "script/local/song_player.gd"
+SPLASH_TAG = re.compile(r"[ \t]*<img id=\"status-splash\"[^>]*>\r?\n")
 REF_EXT = (".tscn", ".tres", ".gd", ".godot", ".cfg", ".gdshader", ".gdshaderinc")
 AUDIO_EXT = (".ogg",)
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
@@ -35,6 +39,27 @@ def walk(root, base=".", exts=None):
         for f in files:
             if exts is None or f.lower().endswith(exts):
                 yield os.path.join(d, f)
+
+
+def check_music_clock():
+    bad = []
+    for p in walk(PROJECT, "script", (".gd",)):
+        with open(p, encoding="utf-8") as fh:
+            if rel(PROJECT, p) != MUSIC_CLOCK and "get_playback_position(" in fh.read():
+                bad.append(rel(PROJECT, p))
+    if bad:
+        sys.exit("get_playback_position() is about 1 second late on the web, use SongPlayer instead: " + ", ".join(bad))
+
+
+def drop_splash():
+    page = os.path.join(OUT_DIR, "index.html")
+    with open(page, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    with open(page, "w", encoding="utf-8", newline="") as fh:
+        fh.write(SPLASH_TAG.sub("", text))
+    for name in ("index.png", "index.png.import"):
+        if os.path.exists(os.path.join(OUT_DIR, name)):
+            os.remove(os.path.join(OUT_DIR, name))
 
 
 def make_stage():
@@ -124,7 +149,17 @@ def run_godot(args):
 def compressor(iterations):
     try:
         from zopfli.zlib import compress as z
-        return lambda data: z(data, numiterations=iterations)[2:-4], "zopfli"
+
+        def cached(data):
+            path = os.path.join(CACHE, f"{hashlib.sha256(data).hexdigest()}_{iterations}.deflate")
+            if not os.path.exists(path):
+                os.makedirs(CACHE, exist_ok=True)
+                packed = z(data, numiterations=iterations, blocksplittingmax=0)[2:-4]
+                with open(path, "wb") as fh:
+                    fh.write(packed)
+            with open(path, "rb") as fh:
+                return fh.read()
+        return cached, "zopfli"
     except ImportError:
         def fallback(data):
             c = zlib.compressobj(9, zlib.DEFLATED, -15)
@@ -166,6 +201,7 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
 
+    check_music_clock()
     print("1/5 stage copy")
     make_stage()
     if not args.no_optimize:
@@ -187,6 +223,7 @@ def main():
     if not os.path.exists(os.path.join(OUT_DIR, "index.html")):
         print(r.stdout[-2000:], r.stderr[-2000:])
         sys.exit("export failed")
+    drop_splash()
     print("5/5 zip")
     name = write_zip(OUT_DIR, OUT_ZIP, args.iterations)
     size = os.path.getsize(OUT_ZIP)

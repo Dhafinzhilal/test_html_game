@@ -67,7 +67,7 @@ var _next := []
 var _leaving := false
 var _time := 0.0
 var _motion_time := 0.0
-var _music: AudioStreamPlayer
+var _music: SongPlayer
 
 func _validate_property(property: Dictionary) -> void:
 	InspectorFilter.apply(self, property, SHOW_IF)
@@ -80,7 +80,7 @@ func _ready() -> void:
 		_rest[item] = {"position": item.position, "rotation": item.rotation, "scale": item.scale}
 	_show([])
 
-func follow(music: AudioStreamPlayer, music_bpm: float) -> void:
+func follow(music: SongPlayer, music_bpm: float) -> void:
 	_music = music
 	bpm = music_bpm
 
@@ -111,8 +111,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	_motion_time += delta
 	if _music and _music.playing:
-		var ahead := AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
-		_motion_time = maxf(_music.get_playback_position() + ahead, 0.0)
+		_motion_time = maxf(_music.get_heard_time(), 0.0)
 	if _leaving and (disappear_style == Style.NONE or _disappear_progress() >= 1.0):
 		_show(_next)
 		return

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bk4q1p0deix84"]
 
-[ext_resource type="Script" uid="uid://c2x2jjd8v886g" path="res://script/story_group/tutorial/scene_test.gd" id="1_mxrqj"]
+[ext_resource type="Script" uid="uid://c2x2jjd8v886g" path="res://script/story_group/tutorial/tutorial.gd" id="1_mxrqj"]
 [ext_resource type="Texture2D" uid="uid://bpbgbrkejm6mf" path="res://source/asset/character/body.png" id="2_m5gah"]
 [ext_resource type="Script" uid="uid://dv02pie6c2cqh" path="res://script/local/preset_sprite.gd" id="3_83drb"]
 [ext_resource type="Shader" uid="uid://chnhc5jwtvf2k" path="res://source/asset/shader/dry_ink.gdshader" id="3_igrag"]
@@ -1591,7 +1591,7 @@ region = Rect2(58, 0, 140, 128)
 atlas = ExtResource("hearts_tex")
 region = Rect2(58, 128, 140, 128)
 
-[node name="SceneTest" type="Control" unique_id=671007171]
+[node name="Tutorial" type="Control" unique_id=671007171]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

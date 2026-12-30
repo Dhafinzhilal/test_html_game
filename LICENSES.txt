@@ -106,11 +106,11 @@ Credit:    none required
 
 3.1 Character and tutorial art
 ------------------------------
-Files:     source/asset/character/body.png, faces.png, hands.png, sign_text.png, source/asset/ui/hearts.png, source/asset/ui/burst_test.png,
+Files:     source/asset/character/body.png, faces.png, hands.png, sign_text.png, source/asset/ui/hearts.png, source/asset/ui/burst_original.png,
            source/asset/story_group/tutorial/introduction.png, introduction_2.png
 Author:    the project owner (hand-drawn in Procreate)
 Licence:   original work, no third-party material
-Changes:   paper background converted to transparency; text removed from sign_text.png and burst_test.png
+Changes:   paper background converted to transparency; text removed from sign_text.png and burst_original.png
 Credit:    none required
 
 3.2 UI art
@@ -118,7 +118,7 @@ Credit:    none required
 Files:     source/asset/ui/bubble.png, source/asset/ui/burst.png
 Author:    the project owner (hand-drawn in Procreate)
 Licence:   original work, no third-party material
-Changes:   burst.png is a plain copy of burst_test.png.
+Changes:   burst.png is a plain copy of burst_original.png.
            bubble.png is a copy of source/asset/character/sign_text.png with the pole removed, the interior filled white and the image cropped
 Credit:    none required
 

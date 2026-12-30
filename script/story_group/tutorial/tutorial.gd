@@ -60,7 +60,7 @@ const INTRO: Array[Dictionary] = [
 @onready var _confetti: CPUParticles2D = $CPUConfetti
 
 var _talk := TalkGesture.new()
-var _music := AudioStreamPlayer.new()
+var _music := SongPlayer.new(MUSIC)
 var _default_font_size := 0
 var is_healthlives_appear := false
 var _base_size := Vector2.ONE
@@ -82,13 +82,12 @@ func _ready() -> void:
 		return
 	_talk.player = _anim
 	add_child(_talk)
-	_music.stream = MUSIC
 	_music.volume_db = MUSIC_VOLUME_DB
 	add_child(_music)
 	_illustration.follow(_music, MUSIC_BPM)
 	_default_font_size = _bubble.font_size
 	await _appear()
-	_music.play()
+	_music.play_from(0.0)
 	await _run_intro()
 	_start_game()
 

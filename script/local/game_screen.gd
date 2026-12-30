@@ -63,7 +63,7 @@ const MAIN_CUES: Array[StringName] = [&"main", &"main_2", &"main_3"]
 
 var _microgame: MicroGameBase
 var _default_style := GroupData.new()
-var _music := AudioStreamPlayer.new()
+var _music := SongPlayer.new(MUSIC)
 var _music_tween: Tween
 var _cue_time := 0.0
 var _cue_start := 0.0
@@ -101,13 +101,12 @@ func _ready() -> void:
 		_anim.pause()
 	while not can_process():
 		await get_tree().process_frame
-	_music.stream = MUSIC
 	_sandbox.add_child(_music)
 	GameManager.run_started.connect(_lives.start_beat.bind(_music, 60.0 / BEAT))
 	GameManager.start_run()
 
 func _process(delta: float) -> void:
-	_cue_time += delta
+	_cue_time = _music.get_time() - _cue_start if _music.playing else _cue_time + delta
 	if _swaying:
 		_update_sway()
 	if not _playing or _microgame == null:
@@ -322,7 +321,7 @@ func _start_sway() -> void:
 func _update_sway() -> void:
 	for path in _blend_rest:
 		_set_value(path, _blend_rest[path])
-	var time := _song_time()
+	var time := _music.get_heard_time()
 	_anim.seek(fposmod(time - BEAT, CYCLE), true)
 	var step := floorf((time - _blend_start) / BEAT * BLEND_STEPS) + 1.0
 	if step > BLEND_STEPS:
@@ -345,8 +344,8 @@ func _react() -> void:
 	_swaying = false
 	var rest := _read_pose(id)
 	_anim.play(id)
-	_anim.seek(maxf(_song_time() - start, 0.0), true)
-	while _music.playing and _song_time() < start + length:
+	_anim.seek(maxf(_music.get_heard_time() - start, 0.0), true)
+	while _music.playing and _music.get_heard_time() < start + length:
 		await get_tree().process_frame
 		if _anim.assigned_animation != id or not _prep.visible:
 			return
@@ -376,7 +375,7 @@ func _play_cue(id: StringName, fade: float) -> void:
 	_cue_time = 0.0
 	_cue_start = CUE_START[id] * BEAT
 	_music.volume_linear = 0.0
-	_music.play(_cue_start)
+	_music.play_from(_cue_start)
 	_fade_music(db_to_linear(MUSIC_VOLUME_DB), fade)
 
 func _wait_cue(beats: int) -> void:
@@ -394,10 +393,6 @@ func _fade_music(volume: float, time: float, delay := 0.0) -> void:
 		_music.volume_linear = volume
 	_music_tween = create_tween()
 	_music_tween.tween_property(_music, "volume_linear", volume, maxf(time, 0.0)).set_delay(delay)
-
-func _song_time() -> float:
-	var ahead := AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
-	return _music.get_playback_position() + ahead * _music.pitch_scale
 
 func _tint_paper(style: GroupData) -> void:
 	var paper := _interlude.get_node_or_null("BGPaper") as CanvasItem

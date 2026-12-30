@@ -1,6 +1,6 @@
 extends Control
 
-@export_file("*.tscn") var next_screen_path := "res://source/scene/story_group/tutorial/scene_test.tscn"
+@export_file("*.tscn") var next_screen_path := "res://source/scene/story_group/tutorial/tutorial.tscn"
 
 var _started := false
 

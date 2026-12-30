@@ -16,8 +16,8 @@ duration = 0.5
 
 [resource]
 script = ExtResource("1_group")
-id = &"placeholder"
-title = "Placeholder Test"
+id = &"tutorial"
+title = "Tutorial"
 kind = 2
 normal_games = Array[PackedScene]([ExtResource("3_tap"), ExtResource("4_dont"), ExtResource("5_pick"), ExtResource("6_hold")])
 special_games = Array[PackedScene]([ExtResource("7_mash")])

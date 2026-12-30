@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crlvji0ttuo34"
-path="res://.godot/imported/burst_test.png-413c6e0b3d38b05ff00c2c1ec1f6138c.ctex"
+path="res://.godot/imported/burst_original.png-1b13d420e485b4c6b0a1d07a1536da9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://source/asset/ui/burst_test.png"
-dest_files=["res://.godot/imported/burst_test.png-413c6e0b3d38b05ff00c2c1ec1f6138c.ctex"]
+source_file="res://source/asset/ui/burst_original.png"
+dest_files=["res://.godot/imported/burst_original.png-1b13d420e485b4c6b0a1d07a1536da9f.ctex"]
 
 [params]
 

@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://hevyufc73vtb" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
 [ext_resource type="PackedScene" uid="uid://dcx8h0tbewqds" path="res://source/scene/control/objective_burst.tscn" id="4_burst"]
-[ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/story_group/tutorial/scene_test.tscn" id="5_interlude"]
+[ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/story_group/tutorial/tutorial.tscn" id="5_interlude"]
 [ext_resource type="Script" uid="uid://e8oyy5qxb0d0" path="res://script/local/game_sandbox.gd" id="sandbox_script"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
 

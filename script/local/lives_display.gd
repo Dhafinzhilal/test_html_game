@@ -98,7 +98,7 @@ const SHOW_IF := {
 var _hearts: Array[Sprite2D] = []
 var _rest: Array[Vector2] = []
 var _tweens: Array[Tween] = []
-var _music: AudioStreamPlayer
+var _music: SongPlayer
 var _beating := false
 var _beat_time := 0.0
 var _react := React.NONE
@@ -128,8 +128,7 @@ func _process(delta: float) -> void:
 	_beat_time += delta
 	_idle_time += delta
 	if is_instance_valid(_music) and _music.playing:
-		var ahead := AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
-		_beat_time = maxf(_music.get_playback_position() + ahead * _music.pitch_scale, 0.0)
+		_beat_time = maxf(_music.get_heard_time(), 0.0)
 	var beat := _beat_time * bpm / 60.0
 	for i in _hearts.size():
 		if not _is_resting(i):
@@ -140,7 +139,7 @@ func _process(delta: float) -> void:
 			_apply_beat(i, _intro_beat(beat))
 			_apply_react(i, beat - _react_start)
 
-func start_beat(music: AudioStreamPlayer, music_bpm: float) -> void:
+func start_beat(music: SongPlayer, music_bpm: float) -> void:
 	_music = music
 	bpm = music_bpm
 	_beat_time = 0.0
