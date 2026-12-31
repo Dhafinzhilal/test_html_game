@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>CUETASTIC!</title>
+		<style>
+@font-face {
+	font-family: Okcok;
+	src: url("{{source/asset/font/Okcok-Fixed.ttf}}");
+}
+
+:root {
+	--px: min(100vw / 1280, 100vh / 720);
+	--beat: 1.364s;
+}
+
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	background-color: #ecead6;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status {
+	position: absolute;
+	inset: 0;
+	background: #faf5e6 url("{{source/asset/ui/paper_bg.jpg}}") center / cover;
+	background-blend-mode: multiply;
+	color: black;
+	font-family: Okcok, sans-serif;
+	text-align: center;
+	visibility: hidden;
+	transition: opacity 0.35s;
+}
+
+#status.done {
+	opacity: 0;
+	pointer-events: none;
+}
+
+#status-title {
+	position: absolute;
+	top: calc(50 * var(--px));
+	width: 100%;
+	font-size: calc(130 * var(--px));
+	line-height: 1;
+}
+
+#status-text {
+	position: absolute;
+	top: calc(200 * var(--px));
+	width: 100%;
+	font-size: calc(52 * var(--px));
+	line-height: 1;
+	color: #555;
+}
+
+#status-bar {
+	position: absolute;
+	left: 8%;
+	right: 8%;
+	bottom: calc(24 * var(--px));
+	height: calc(20 * var(--px));
+	background: rgba(255, 255, 255, 0.7);
+}
+
+#status-fill {
+	height: 100%;
+	background: #71c9eb;
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+/* The cat is built from the same drawings and positions as in the game. One unit is one drawn pixel. */
+#cat {
+	--u: calc(1.75 * var(--px));
+	position: absolute;
+	left: 50%;
+	bottom: calc(-16 * var(--px));
+	width: calc(256 * var(--u));
+	height: calc(256 * var(--u));
+	margin-left: calc(-128 * var(--u));
+	transform-origin: bottom;
+	animation: sway var(--beat) steps(6) infinite alternate;
+}
+
+#cat div {
+	position: absolute;
+	left: calc((var(--x) - var(--w) / 2) * var(--u));
+	top: calc((var(--y) - var(--h) / 2) * var(--u));
+	width: calc(var(--w) * var(--u));
+	height: calc(var(--h) * var(--u));
+	background-position: calc(var(--sx) * -1 * var(--u)) calc(var(--sy) * -1 * var(--u));
+	background-size: calc(256 * var(--u));
+}
+
+#cat .body {
+	--x: 128; --y: 128; --w: 256; --h: 256; --sx: 0; --sy: 0;
+	background-image: url("{{source/asset/character/body.png}}");
+}
+
+#cat .eyes {
+	--x: 128; --y: 87; --w: 82; --h: 37; --sx: 2; --sy: 3;
+	background-image: url("{{source/asset/character/faces.png}}");
+}
+
+#cat .mouth {
+	--x: 128; --y: 125.5; --w: 54; --h: 28; --sx: 15; --sy: 166;
+	background-image: url("{{source/asset/character/faces.png}}");
+}
+
+#cat .hand {
+	--y: 165; --w: 52; --h: 52; --sx: 168; --sy: 72;
+	background-image: url("{{source/asset/character/hands.png}}");
+	animation: wave calc(var(--beat) / 2) steps(4) infinite alternate;
+}
+
+#cat .left {
+	--x: 8;
+}
+
+#cat .right {
+	--x: 248;
+	animation-direction: alternate-reverse;
+}
+
+@keyframes sway {
+	from { transform: rotate(-5deg); }
+	to { transform: rotate(5deg); }
+}
+
+@keyframes wave {
+	from { transform: translateY(8%); }
+	to { transform: translateY(-30%); }
+}
+
+#status-notice {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(80vw, 640px);
+	transform: translate(-50%, -50%);
+	font-family: Arial, sans-serif;
+	line-height: 1.4;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<div id="status-screen">
+				<div id="status-title">CUETASTIC!</div>
+				<div id="status-text">LOADING...</div>
+				<div id="cat">
+					<div class="body"></div>
+					<div class="eyes"></div>
+					<div class="mouth"></div>
+					<div class="hand left"></div>
+					<div class="hand right"></div>
+				</div>
+				<div id="status-bar"><div id="status-fill"></div></div>
+			</div>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusScreen = document.getElementById('status-screen');
+	const statusFill = document.getElementById('status-fill');
+	const statusText = document.getElementById('status-text');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.classList.add('done');
+			setTimeout(() => statusOverlay.remove(), 400);
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusScreen.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusFill.style.transform = `scaleX(${Math.min(current / total, 1)})`;
+					statusText.textContent = current < total ? 'LOADING...' : 'ALMOST READY...';
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>

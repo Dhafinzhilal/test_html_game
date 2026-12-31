@@ -1,5 +1,7 @@
 import argparse
+import base64
 import hashlib
+import mimetypes
 import os
 import re
 import shutil
@@ -22,7 +24,7 @@ ASSET_DIR = "source/asset"
 SKIP_DIRS = {".git", ".claude", "build", "__pycache__"}
 CACHE = os.path.join(BUILD, "cache")
 MUSIC_CLOCK = "script/local/song_player.gd"
-SPLASH_TAG = re.compile(r"[ \t]*<img id=\"status-splash\"[^>]*>\r?\n")
+PAGE_FILE = re.compile(r"\{\{(source/[^}]+)\}\}")
 REF_EXT = (".tscn", ".tres", ".gd", ".godot", ".cfg", ".gdshader", ".gdshaderinc")
 AUDIO_EXT = (".ogg",)
 IMAGE_EXT = (".png", ".jpg", ".jpeg")
@@ -71,12 +73,22 @@ def check_template_classes():
         sys.exit("the small web engine does not have these classes (use another node, enable them in tools/web_template, or build with --stock-template):\n  " + "\n  ".join(bad))
 
 
-def drop_splash():
+def embed(match):
+    path = os.path.join(PROJECT, match.group(1))
+    kind = mimetypes.guess_type(path)[0] or "application/octet-stream"
+    with open(path, "rb") as fh:
+        return f"data:{kind};base64," + base64.b64encode(fh.read()).decode()
+
+
+def finish_page():
+    """Puts the pictures and the font of tools/web_loading/loading.html inside the page."""
     page = os.path.join(OUT_DIR, "index.html")
     with open(page, encoding="utf-8", newline="") as fh:
         text = fh.read()
+    if not PAGE_FILE.search(text):
+        sys.exit("the Web preset does not use tools/web_loading/loading.html (Custom HTML Shell)")
     with open(page, "w", encoding="utf-8", newline="") as fh:
-        fh.write(SPLASH_TAG.sub("", text))
+        fh.write(PAGE_FILE.sub(embed, text))
     for name in ("index.png", "index.png.import"):
         if os.path.exists(os.path.join(OUT_DIR, name)):
             os.remove(os.path.join(OUT_DIR, name))
@@ -262,7 +274,7 @@ def main():
     if not os.path.exists(os.path.join(OUT_DIR, "index.html")):
         print(r.stdout[-2000:], r.stderr[-2000:])
         sys.exit("export failed")
-    drop_splash()
+    finish_page()
     print("5/5 zip")
     name = write_zip(OUT_DIR, OUT_ZIP, args.iterations)
     size = os.path.getsize(OUT_ZIP)
