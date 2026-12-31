@@ -8,6 +8,19 @@
 [ext_resource type="PackedScene" path="res://source/scene/menu/settings_page.tscn" id="7_settings"]
 [ext_resource type="PackedScene" path="res://source/scene/menu/credits_page.tscn" id="8_credits"]
 [ext_resource type="Texture2D" path="res://source/asset/ui/icon/settings.tres" id="9_gear"]
+[ext_resource type="PackedScene" path="res://source/scene/menu/leaderboard_page.tscn" id="10_scores"]
+[ext_resource type="Texture2D" path="res://source/asset/ui/icon/leaderboard.tres" id="11_scores"]
+[ext_resource type="Script" path="res://script/local/title_lettering.gd" id="12_title"]
+[ext_resource type="Script" path="res://script/local/sticker.gd" id="13_sticker"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/flower_1.tres" id="art_flower_1"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/polaroid.tres" id="art_polaroid"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/tree.tres" id="art_tree"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/apple.tres" id="art_apple"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/banana.tres" id="art_banana"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/melon.tres" id="art_melon"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/card.tres" id="art_card"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/noodle_bowl.png" id="art_noodle_bowl"]
 
 [node name="MainMenu" type="Control" unique_id=637419827]
 layout_mode = 3
@@ -42,8 +55,103 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Home" unique_id=879241508]
-material = ExtResource("4_text")
+[node name="Paper" type="TextureRect" parent="Home"]
+self_modulate = Color(0.98, 0.96, 0.9, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_paper")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Stickers" type="Control" parent="Home"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Noodles" type="Node2D" parent="Home/Stickers"]
+position = Vector2(116, 122)
+rotation = -0.1396
+scale = Vector2(0.8, 0.8)
+script = ExtResource("13_sticker")
+art = ExtResource("art_noodle_bowl")
+anchor = Vector2(0, 0)
+
+[node name="Polaroid" type="Node2D" parent="Home/Stickers"]
+position = Vector2(112, 352)
+rotation = -0.1571
+scale = Vector2(0.52, 0.52)
+script = ExtResource("13_sticker")
+art = ExtResource("art_polaroid")
+anchor = Vector2(0, 0.5)
+
+[node name="Card" type="Node2D" parent="Home/Stickers"]
+position = Vector2(1190, 606)
+rotation = 0.1745
+scale = Vector2(0.88, 0.88)
+script = ExtResource("13_sticker")
+art = ExtResource("art_card")
+tint = Color(0.44, 0.72, 0.9, 1)
+anchor = Vector2(1, 1)
+
+[node name="Banana" type="Node2D" parent="Home/Stickers"]
+position = Vector2(1066, 640)
+rotation = -0.2618
+scale = Vector2(1.4, 1.4)
+script = ExtResource("13_sticker")
+art = ExtResource("art_banana")
+anchor = Vector2(1, 1)
+
+[node name="Tree" type="Node2D" parent="Home/Stickers"]
+position = Vector2(1168, 352)
+rotation = 0.0873
+scale = Vector2(0.82, 0.82)
+script = ExtResource("13_sticker")
+art = ExtResource("art_tree")
+anchor = Vector2(1, 0.5)
+
+[node name="Apple" type="Node2D" parent="Home/Stickers"]
+position = Vector2(86, 606)
+rotation = -0.1745
+scale = Vector2(1.3, 1.3)
+script = ExtResource("13_sticker")
+art = ExtResource("art_apple")
+anchor = Vector2(0, 1)
+
+[node name="Melon" type="Node2D" parent="Home/Stickers"]
+position = Vector2(204, 634)
+rotation = 0.1396
+scale = Vector2(1.15, 1.15)
+script = ExtResource("13_sticker")
+art = ExtResource("art_melon")
+anchor = Vector2(0, 1)
+
+[node name="Star" type="Node2D" parent="Home/Stickers"]
+position = Vector2(912, 108)
+rotation = 0.2094
+scale = Vector2(0.95, 0.95)
+script = ExtResource("13_sticker")
+art = ExtResource("art_star")
+anchor = Vector2(0.5, 0.5)
+
+[node name="Flower" type="Node2D" parent="Home/Stickers"]
+position = Vector2(368, 108)
+rotation = -0.1745
+scale = Vector2(1.1, 1.1)
+script = ExtResource("13_sticker")
+art = ExtResource("art_flower_1")
+tint = Color(0.95, 0.5, 0.68, 1)
+anchor = Vector2(0.5, 0.5)
+
+[node name="Title" type="Control" parent="Home" unique_id=879241508]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -51,16 +159,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -600.0
-offset_top = -210.0
+offset_top = -335.0
 offset_right = 600.0
-offset_bottom = -30.0
+offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
-text = "CUE TASTIC!"
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+script = ExtResource("12_title")
 
 [node name="Hint" type="Label" parent="Home" unique_id=1958373102]
 material = ExtResource("4_text")
@@ -71,13 +176,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -600.0
-offset_top = -20.0
+offset_top = 25.0
 offset_right = 600.0
-offset_bottom = 80.0
+offset_bottom = 115.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 54
 text = "PRESS ANYTHING TO START!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -90,9 +195,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -320.0
-offset_top = -152.0
+offset_top = -196.0
 offset_right = 320.0
-offset_bottom = -56.0
+offset_bottom = -100.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -129,18 +234,62 @@ grow_horizontal = 0
 script = ExtResource("3_button")
 art = ExtResource("9_gear")
 
-[node name="Test" type="Button" parent="Home" unique_id=239176677]
-custom_minimum_size = Vector2(160, 80)
+[node name="Leaderboard" type="Button" parent="Home"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 1
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 184.0
-offset_bottom = 104.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -296.0
+offset_top = 28.0
+offset_right = -176.0
+offset_bottom = 148.0
+grow_horizontal = 0
+script = ExtResource("3_button")
+art = ExtResource("11_scores")
+
+[node name="Test" type="Button" parent="Home" unique_id=239176677]
+custom_minimum_size = Vector2(160, 76)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -88.0
+offset_right = 80.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_font_sizes/font_size = 36
 text = "TEST"
 script = ExtResource("3_button")
 
+[node name="Login" type="Button" parent="Home"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -84.0
+offset_right = 290.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "LOG IN TO SAVE YOUR SCORE"
+script = ExtResource("3_button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
+
 [node name="Settings" parent="." unique_id=1920674508 instance=ExtResource("7_settings")]
+visible = false
+layout_mode = 1
+
+[node name="Leaderboard" parent="." instance=ExtResource("10_scores")]
 visible = false
 layout_mode = 1
 

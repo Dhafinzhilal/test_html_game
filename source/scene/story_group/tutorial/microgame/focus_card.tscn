@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/card.tres" id="art_card"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/card_front.tres" id="art_card_front"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/table.png" id="photo_bg"]
 
 [node name="FocusCard" type="Control"]
 layout_mode = 3
@@ -14,8 +15,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-instruction = "FOCUS ON THE STAR!"
+instruction = "FOLLOW THE STAR!"
 duration = 7.5
+background = ExtResource("photo_bg")
 grow_step = 2
 music = ExtResource("2_music")
 after_win = 1

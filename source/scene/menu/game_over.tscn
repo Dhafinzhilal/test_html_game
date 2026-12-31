@@ -1,10 +1,21 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://script/local/scribble_gradient.gd" id="gloom"]
 [ext_resource type="Script" path="res://script/menu/end_screen.gd" id="1_script"]
 [ext_resource type="Theme" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
-[ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/tutorial.tscn" id="cat"]
+[ext_resource type="PackedScene" path="res://source/scene/control/objective_burst.tscn" id="burst"]
+[ext_resource type="Material" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
 [ext_resource type="Script" path="res://script/local/sketch_button.gd" id="button"]
+[ext_resource type="Script" path="res://script/local/score_board.gd" id="board"]
+[ext_resource type="Script" path="res://script/local/name_entry.gd" id="entry"]
+[ext_resource type="AudioStream" path="res://source/asset/sfx/whistle/slide_whistle_down.ogg" id="sound"]
+[ext_resource type="Texture2D" path="res://source/asset/ui/hearts.png" id="hearts"]
+[ext_resource type="Material" path="res://source/asset/shader/sketch_sprite_material.tres" id="sprite"]
+
+[sub_resource type="AtlasTexture" id="Broken"]
+atlas = ExtResource("hearts")
+region = Rect2(58, 128, 140, 128)
 
 [node name="GameOver" type="Control"]
 layout_mode = 3
@@ -17,9 +28,16 @@ theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 title = "GAME OVER"
 title_color = Color(0.85, 0.3, 0.3, 1)
+animation = &"lose_1"
+opening_sound = ExtResource("sound")
+music_volume_db = -6.0
+confetti = false
 
-[node name="BGPaper" type="TextureRect" parent="."]
-self_modulate = Color(0.98, 0.96, 0.9, 1)
+[node name="Cat" parent="." instance=ExtResource("cat")]
+layout_mode = 1
+interlude_mode = true
+
+[node name="Dark" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,67 +45,130 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("3_paper")
-expand_mode = 1
-stretch_mode = 6
+color = Color(0.1, 0.18, 0.3, 0.12)
+script = ExtResource("gloom")
+top_opacity = 0.7
 
-[node name="Title" type="Label" parent="."]
-material = ExtResource("sketch_text")
+[node name="Rain" type="CPUParticles2D" parent="."]
+material = ExtResource("sprite")
+position = Vector2(640, -80)
+emitting = false
+amount = 14
+texture = SubResource("Broken")
+lifetime = 4.0
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(760, 10)
+direction = Vector2(0, 1)
+spread = 8.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 130.0
+initial_velocity_max = 220.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+angle_min = -30.0
+angle_max = 30.0
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+
+[node name="TitleBurst" parent="." instance=ExtResource("burst")]
+z_index = 10
 layout_mode = 1
-anchors_preset = 14
+offset_left = -400.0
+offset_top = -355.0
+offset_right = 400.0
+offset_bottom = -145.0
+font_size = 96
+outline_size = 14
+
+[node name="Panel" type="Control" parent="."]
+z_index = 10
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -250.0
-offset_bottom = -110.0
+offset_left = -30.0
+offset_top = -340.0
+offset_right = 610.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 128
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Panel"]
+material = ExtResource("sketch_text")
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 62
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Stats" type="Label" parent="."]
+[node name="Score" type="Label" parent="Panel"]
 material = ExtResource("sketch_text")
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -90.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 52
+layout_mode = 0
+offset_top = 110.0
+offset_right = 640.0
+offset_bottom = 190.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "SCORE 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -330.0
-offset_top = -250.0
-offset_right = 330.0
-offset_bottom = -140.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Board" type="VBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 215.0
+offset_right = 590.0
+offset_bottom = 540.0
+script = ExtResource("board")
+
+[node name="NameEntry" type="Control" parent="Panel"]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 250.0
+offset_right = 620.0
+offset_bottom = 530.0
+mouse_filter = 2
+script = ExtResource("entry")
+
+[node name="Buttons" type="HBoxContainer" parent="Panel"]
+layout_mode = 0
+offset_top = 565.0
+offset_right = 640.0
+offset_bottom = 661.0
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="Retry" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(300, 90)
+[node name="Retry" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(280, 96)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "RETRY"
 script = ExtResource("button")
 fill_color = Color(0.99, 0.86, 0.4, 1)
 
-[node name="Menu" type="Button" parent="Buttons"]
-custom_minimum_size = Vector2(300, 90)
+[node name="Menu" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(280, 96)
 layout_mode = 2
+theme_override_font_sizes/font_size = 48
 text = "MENU"
 script = ExtResource("button")
 fill_color = Color(0.7, 0.88, 0.97, 1)
+
+[node name="Login" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 662.0
+offset_right = 650.0
+offset_bottom = 698.0
+theme_override_colors/font_color = Color(0.1, 0.18, 0.3, 1)
+theme_override_font_sizes/font_size = 25
+text = "LOG IN TO PLAYLOOP TO SAVE YOUR SCORE!"
+horizontal_alignment = 1
+vertical_alignment = 1

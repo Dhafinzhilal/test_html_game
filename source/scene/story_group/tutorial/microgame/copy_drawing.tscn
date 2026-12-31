@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://script/story_group/tutorial/microgame/copy_drawing.gd" id="1_script"]
 [ext_resource type="AudioStream" path="res://source/asset/music/microgame/hallow.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/table.png" id="photo_bg"]
 
 [sub_resource type="Curve2D" id="Curve_Circle"]
 _data = {
@@ -53,8 +54,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-instruction = "COPY THAT!"
+instruction = "COPY THE DRAWING!"
+gesture = 1
 duration = 9.0
+background = ExtResource("photo_bg")
 music = ExtResource("2_music")
 after_win = 1
 after_lose = 1

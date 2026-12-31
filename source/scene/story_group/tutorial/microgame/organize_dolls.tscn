@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/circle.tres" id="art_circle"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/square.tres" id="art_square"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/dorm.png" id="photo_bg"]
 
 [node name="OrganizeDolls" type="Control"]
 layout_mode = 3
@@ -14,8 +15,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-instruction = "ORGANIZE!"
+instruction = "SORT THE SHAPES!"
+gesture = 1
 duration = 8.0
+background = ExtResource("photo_bg")
 music = ExtResource("2_music")
 after_win = 1
 after_lose = 1

@@ -168,7 +168,7 @@ Credit:    Texture: designed by benzoix - Magnific.com
 3.4 Photos in the microgames
 ----------------------------
 Folder:    source/asset/story_group/tutorial/microgame/photo/
-Changes:   cut out, resized and recoloured with tools/cut_photos.py
+Changes:   cut out, resized and recoloured with tools/cut_photos.py and tools/cut_rooms.py
 Credit:    only onion.png needs one: "Bawang goreng" by Sakurai Midori, CC BY 3.0, modified (cut out, resized)
 
 packet.png      CC0 1.0        Naha Mama Pavilionz
@@ -205,6 +205,20 @@ meadow.png      CC0 1.0        Alexander Scholten (Poly Haven)
                 https://polyhaven.com/a/evening_meadow
 field.png       CC0 1.0        Greg Zaal (Poly Haven)
                 https://polyhaven.com/a/cloud_layers
+room_1.png      CC0 1.0        JohnLEE Brothers
+                https://commons.wikimedia.org/wiki/File:MC_%E6%BE%B3%E9%96%80_Macau_Cotai_%E4%B8%8A%E8%92%B2%E4%BA%AC_Grand_Lisboa_Palace_%E9%85%92%E5%BA%97_hotel_corridor_n_white_room_door_November_2024_R12S_03.jpg
+room_2.png      Public domain  Tangopaso
+                https://commons.wikimedia.org/wiki/File:Decorative_arts_in_the_Louvre_-_Room_535.jpg
+room_3.png      Public domain  Tangopaso
+                https://commons.wikimedia.org/wiki/File:Decorative_arts_in_the_Louvre_-_Room_537.jpg
+room_4.png      Public domain  National Park Service
+                https://commons.wikimedia.org/wiki/File:The_dining_room_leads_to_the_parlor,_but_when_the_doors_are_closed,_a_reflection_shines_light_and_a_sense_of_space_into_the_room._(90ff4455-ed5e-4b37-8deb-5a1a50e124b9).jpg
+room_5.png      Public domain  Ammodramus
+                https://commons.wikimedia.org/wiki/File:Dowse_sod_house_interior_SC_room_face_E_2.JPG
+living_room.png CC0 1.0        Jaroslaw Ceborski
+                https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg
+dorm.png        CC0 1.0        Profpcde
+                https://commons.wikimedia.org/wiki/File:Twin_room_in_a_German_youth_hostel_with_single_beds_and_wardrobe_B.jpg
 
 
 

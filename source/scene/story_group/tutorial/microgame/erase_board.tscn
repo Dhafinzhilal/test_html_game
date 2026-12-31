@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://script/story_group/tutorial/microgame/erase_board.gd" id="1_script"]
 [ext_resource type="AudioStream" path="res://source/asset/music/microgame/hi_cycle.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_5.png" id="photo_bg"]
 
 [node name="EraseBoard" type="Control"]
 layout_mode = 3
@@ -11,8 +12,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-instruction = "ERASE IT!"
+instruction = "ERASE THE BOARD!"
+gesture = 3
 duration = 6.0
+background = ExtResource("photo_bg")
 music = ExtResource("2_music")
 after_win = 1
 after_lose = 1

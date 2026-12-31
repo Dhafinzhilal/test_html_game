@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo_point.tres" id="art_photo_point"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/camera.tres" id="art_camera"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/polaroid.tres" id="art_polaroid"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/living_room.png" id="photo_bg"]
 
 [node name="SmilePhoto" type="Control"]
 layout_mode = 3
@@ -15,8 +16,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-instruction = "SMILE ON CUE!"
+instruction = "TAP ON SMILE!"
 duration = 6.0
+background = ExtResource("photo_bg")
 music = ExtResource("2_music")
 after_win = 1
 after_lose = 1

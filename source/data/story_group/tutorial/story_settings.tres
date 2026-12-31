@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/meet_me.tscn" id="18_meet_me"]
 [ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/midnight_meal.tscn" id="8_boss"]
 [ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/pluck_flower.tscn" id="19_pluck_flower"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/high_five.tscn" id="20_high_five"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/pet_cat.tscn" id="21_pet_cat"]
 
 [sub_resource type="Resource" id="Transition_1"]
 script = ExtResource("2_transition")
@@ -24,10 +26,10 @@ script = ExtResource("1_group")
 id = &"tutorial"
 title = "Tutorial"
 kind = 2
-normal_games = Array[PackedScene]([ExtResource("10_star_gazer"), ExtResource("11_focus_card"), ExtResource("12_erase_board"), ExtResource("13_fruit_slice"), ExtResource("14_shake_tree"), ExtResource("15_organize_dolls"), ExtResource("16_smile_photo"), ExtResource("19_pluck_flower")])
+normal_games = Array[PackedScene]([ExtResource("10_star_gazer"), ExtResource("11_focus_card"), ExtResource("12_erase_board"), ExtResource("13_fruit_slice"), ExtResource("14_shake_tree"), ExtResource("15_organize_dolls"), ExtResource("16_smile_photo"), ExtResource("19_pluck_flower"), ExtResource("20_high_five"), ExtResource("21_pet_cat")])
 special_games = Array[PackedScene]([ExtResource("17_copy_drawing"), ExtResource("18_meet_me")])
 boss = ExtResource("8_boss")
-normal_count = 10
+normal_count = 13
 special_every = 4
 speed_up_every = 4
 speed_step = 0.1

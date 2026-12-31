@@ -56,6 +56,14 @@ func hide_burst() -> void:
 		_tween.kill()
 	visible = false
 
+func pop_out() -> void:
+	if _tween:
+		_tween.kill()
+	_tween = create_tween().set_parallel(true)
+	_tween.tween_property(self, "scale", Vector2.ONE * from_scale, pop_duration)
+	_tween.tween_property(self, "modulate:a", 0.0, pop_duration)
+	_tween.chain().tween_callback(hide)
+
 func _fit(text: String) -> void:
 	var area := size * text_area
 	var chosen := font_size

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/menu/leaderboard_page.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://hevyufc73vtb" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://script/local/sketch_button.gd" id="3_button"]
+[ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="4_text"]
+[ext_resource type="Script" path="res://script/local/score_board.gd" id="5_board"]
+
+[node name="LeaderboardPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(220, 88)
+layout_mode = 1
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 252.0
+offset_bottom = 116.0
+text = "BACK"
+script = ExtResource("3_button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
+
+[node name="Title" type="Label" parent="."]
+material = ExtResource("4_text")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 124.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 92
+text = "HIGH SCORES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Story" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -190.0
+offset_right = -60.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Story"]
+material = ExtResource("4_text")
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.349, 0.73, 0.871, 1)
+theme_override_font_sizes/font_size = 68
+text = "STORY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Board" type="VBoxContainer" parent="Story"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 500.0
+offset_bottom = 480.0
+script = ExtResource("5_board")
+
+[node name="Endless" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 60.0
+offset_top = -190.0
+offset_right = 560.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Endless"]
+material = ExtResource("4_text")
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.3, 0.75, 0.25, 1)
+theme_override_font_sizes/font_size = 68
+text = "ENDLESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Board" type="VBoxContainer" parent="Endless"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 500.0
+offset_bottom = 480.0
+script = ExtResource("5_board")

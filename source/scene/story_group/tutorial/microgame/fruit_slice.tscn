@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/banana.tres" id="art_banana"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/apple.tres" id="art_apple"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/melon.tres" id="art_melon"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/counter.png" id="photo_bg"]
 
 [node name="FruitSlice" type="Control"]
 layout_mode = 3
@@ -15,7 +16,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 instruction = "SLICE THE FRUIT!"
+gesture = 2
 duration = 7.0
+background = ExtResource("photo_bg")
 grow_step = 2
 music = ExtResource("2_music")
 after_win = 1

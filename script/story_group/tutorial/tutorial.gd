@@ -186,6 +186,12 @@ func get_lives() -> LivesDisplay:
 func get_animation_player() -> AnimationPlayer:
 	return _anim
 
+func celebrate() -> void:
+	_confetti.restart()
+
+func place_rig(zoom: float, offset: Vector2, duration := 0.0) -> void:
+	_move_rig(_base_size * zoom, offset, duration)
+
 func set_score(value: int) -> void:
 	_score.text = str(value)
 

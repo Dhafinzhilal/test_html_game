@@ -15,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 instruction = "SHAKE THE TREE!"
+gesture = 4
 duration = 6.0
 grow_step = 2
 music = ExtResource("2_music")

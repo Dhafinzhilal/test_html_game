@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://source/asset/shader/paper_back.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="2_paper"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/paper = ExtResource("2_paper")
+shader_parameter/paper_color = Color(0.74, 0.74, 0.77, 1)
+shader_parameter/amplitude = 0.002
+shader_parameter/frequency = 24.0
+shader_parameter/fps = 16.0

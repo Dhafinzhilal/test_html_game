@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/circle.tres" id="art_circle"]
 [ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/square.tres" id="art_square"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_1.png" id="room_1"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_2.png" id="room_2"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_3.png" id="room_3"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_4.png" id="room_4"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/room_5.png" id="room_5"]
 
 [node name="MeetMe" type="Control"]
 layout_mode = 3
@@ -21,3 +26,4 @@ after_win = 1
 after_lose = 1
 skip_time_left = 0.8
 symbol_arts = Array[Texture2D]([ExtResource("art_star"), ExtResource("art_circle"), ExtResource("art_square")])
+room_arts = Array[Texture2D]([ExtResource("room_1"), ExtResource("room_2"), ExtResource("room_3"), ExtResource("room_4"), ExtResource("room_5")])

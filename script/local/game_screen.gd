@@ -13,6 +13,8 @@ const THROW_BEATS := 0.5
 const UNFOLD_BEATS := 1.0
 const CRUMPLE_BEATS := 1.0
 const PAPER_BEATS := THROW_BEATS + UNFOLD_BEATS
+const OBJECTIVE_BEATS := 2.5
+const LAND_BEATS := 1.0
 const BLEND_STEPS := 4
 const SPEED_UP_SWAY := &"score_2"
 const WIN_COLOR := Color(0.3, 0.8, 0.35, 0.35)
@@ -47,6 +49,7 @@ const MAIN_CUES: Array[StringName] = [&"main", &"main_2", &"main_3"]
 @export var win_text := "NICE!"
 @export var lose_text := "MISS!"
 @export var speed_up_text := "SPEED UP!"
+@export var boss_text := "BOSS!"
 
 @onready var _sandbox: GameSandbox = $Sandbox
 @onready var _stage: Control = $Stage
@@ -57,9 +60,9 @@ const MAIN_CUES: Array[StringName] = [&"main", &"main_2", &"main_3"]
 @onready var _paper: PaperBall = $PaperBall
 @onready var _prep: Control = $Prep
 @onready var _interlude: Control = $Prep/Interlude
-@onready var _round_title: Label = $Prep/RoundTitle
-@onready var _kind_label: Label = $Prep/KindLabel
-@onready var _objective: ObjectiveBurst = $Prep/Objective
+@onready var _notice: ObjectiveBurst = $Prep/Notice
+@onready var _objective: ObjectiveBurst = $Objective
+@onready var _hint: ControlHint = $Objective/Hint
 @onready var _lives: LivesDisplay = _interlude.get_lives()
 @onready var _anim: AnimationPlayer = _interlude.get_animation_player()
 
@@ -71,6 +74,9 @@ var _cue_time := 0.0
 var _cue_start := 0.0
 var _won := false
 var _swaying := false
+var _mood := {}
+var _reaction := &""
+var _rest := {}
 var _sway := &"score_1"
 var _blend_rest := {}
 var _blend_from := {}
@@ -91,9 +97,8 @@ func _ready() -> void:
 	GameManager.group_cleared.connect(_on_group_cleared)
 	GameManager.game_over.connect(_on_game_over)
 	_result.hide_burst()
+	_notice.hide_burst()
 	_objective.hide_burst()
-	_kind_label.visible = false
-	_round_title.text = ""
 	_prep.visible = true
 	if GameManager.keep_lives_display:
 		GameManager.keep_lives_display = false
@@ -122,7 +127,7 @@ func _on_round_ready(scene: PackedScene, kind: int, _next_speed: float) -> void:
 	game.appearance = _appearances[scene]
 	SongPlayer.prepare(game.music)
 	await _close_round(_next_cue())
-	await _show_prep(game.instruction, kind)
+	await _show_prep(game, kind)
 	await _unfold(game)
 	_playing = true
 	game.start()
@@ -142,13 +147,14 @@ func _unfold(game: MicroGameBase) -> void:
 	_prep.visible = false
 	_paper.hide_paper()
 	_swaying = false
-	_objective.hide_burst()
+	_notice.hide_burst()
+	_objective.pop_out()
 
 func _on_finished(won: bool) -> void:
 	_playing = false
 	_played += 1
 	_won = won
-	GameManager.report_result(won)
+	GameManager.report_result(won, _microgame.decided_ratio)
 
 func _next_cue() -> StringName:
 	var song_order := _group_style().music_flow == GroupData.MusicFlow.SONG_ORDER
@@ -212,38 +218,34 @@ func _leave(path: String) -> void:
 	var transition := style.transition if style.transition else TransitionConfig.fade(style.prep_color)
 	SceneManager.go_to(load(path), transition)
 
-func _show_prep(text: String, kind: int) -> void:
+func _show_prep(game: MicroGameBase, kind: int) -> void:
 	var style := _group_style()
 	var beats := JINGLE_BEATS
 	_tint_paper(style)
-	_round_title.text = _round_text()
-	_kind_label.text = _kind_title(kind)
-	_kind_label.visible = _kind_label.text != ""
 	_interlude.set_score(_played)
 	_anim.play("RESET")
 	_anim.advance(0.0)
 	if _played > 0:
-		_pick_sway()
-		_start_sway()
-		_react()
+		_prepare_reaction()
 	await _crumple()
 	if _played == 0:
 		await _play_opening()
 	else:
+		_react()
 		_sync_lives()
 		await _wait_cue(beats)
 	if _speed_up:
 		beats += SPEED_UP_BEATS
 		var previous := _sway
-		var dance := _speed_up_sway()
-		var rest := _read_pose(dance)
-		_change_sway(dance, rest)
+		_change_sway(_speed_up_sway())
 		_show_speed_up()
 		await _wait_cue(beats)
-		_change_sway(previous, rest)
+		_change_sway(previous)
+		_notice.hide_burst()
 	_sandbox.speed = GameManager.speed
-	_objective.show_text(text)
-	Sfx.play(self, OBJECTIVE_SOUND)
+	if kind == GameManager.Kind.BOSS:
+		_notice.show_text(boss_text)
+	get_tree().create_timer((PREP_BEATS - OBJECTIVE_BEATS) * BEAT).timeout.connect(_show_objective.bind(game))
 	_sync_lives()
 	if _played == 0:
 		await _play_score()
@@ -252,9 +254,14 @@ func _show_prep(text: String, kind: int) -> void:
 	while _lives_busy:
 		await get_tree().process_frame
 
+func _show_objective(game: MicroGameBase) -> void:
+	_hint.present(game.gesture)
+	_objective.show_text(game.instruction)
+	Sfx.play(self, OBJECTIVE_SOUND)
+
 func _show_speed_up() -> void:
 	_speed_up = false
-	_objective.show_text(speed_up_text)
+	_notice.show_text(speed_up_text)
 	Sfx.play(self, SPEED_UP_SOUND, 1.0, SPEED_UP_VOLUME_DB)
 	_sandbox.ramp_to(GameManager.speed, SPEED_UP_BEATS * BEAT)
 
@@ -262,22 +269,21 @@ func _show_ending(text: String) -> void:
 	var style := _group_style()
 	var time := maxf(ENDING_TIME, style.end_fade_music)
 	_tint_paper(style)
-	_round_title.text = ""
-	_kind_label.visible = false
 	_interlude.set_score(_played)
 	_anim.play("RESET")
 	_anim.advance(0.0)
-	_pick_sway()
-	_start_sway()
-	_react()
+	_prepare_reaction()
 	await _crumple()
+	_react()
+	if not _won:
+		_mood = _read_mood(_reaction)
+	_sync_lives()
 	await _wait_cue(JINGLE_BEATS - SLOW_DOWN_BEATS)
 	_sandbox.ramp_to(1.0, SLOW_DOWN_BEATS * BEAT)
 	await _wait_cue(JINGLE_BEATS)
 	_stop_music(style.end_fade_music, time - style.end_fade_music)
-	_objective.show_text(text)
+	_notice.show_text(text)
 	Sfx.play(self, OBJECTIVE_SOUND)
-	_sync_lives()
 	await get_tree().create_timer(time).timeout
 	while _lives_busy:
 		await get_tree().process_frame
@@ -311,14 +317,16 @@ func _speed_up_sway() -> StringName:
 	var options := _find_animations("speed_up_")
 	return SPEED_UP_SWAY if options.is_empty() else options.pick_random()
 
-func _change_sway(id: StringName, rest: Dictionary) -> void:
+func _change_sway(id: StringName) -> void:
 	_sway = id
-	_blend_sway(rest, _cue_start + roundf(_cue_time / BEAT) * BEAT)
+	_blend_sway(_cue_start + roundf(_cue_time / BEAT) * BEAT)
 
-func _blend_sway(rest: Dictionary, start: float) -> void:
-	var pose := _read_pose(_anim.assigned_animation)
+func _blend_sway(start: float) -> void:
+	var pose := {}
+	for path in _rest:
+		pose[path] = _get_value(path)
 	_start_sway()
-	_blend_rest = rest
+	_blend_rest = _rest
 	_blend_start = start
 	_update_sway()
 	for path in pose:
@@ -345,6 +353,8 @@ func _update_sway() -> void:
 		_set_value(path, _blend_rest[path])
 	var time := _music.get_heard_time()
 	_anim.seek(fposmod(time - BEAT, CYCLE), true)
+	for path in _mood:
+		_set_value(path, _mood[path])
 	var step := floorf((time - _blend_start) / BEAT * BLEND_STEPS) + 1.0
 	if step > BLEND_STEPS:
 		_blend_rest = {}
@@ -352,19 +362,30 @@ func _update_sway() -> void:
 	for path in _blend_from:
 		_set_value(path, lerp(_blend_from[path], _get_value(path), step / (BLEND_STEPS + 1.0)))
 
-func _react() -> void:
+func _prepare_reaction() -> void:
+	_pick_sway()
+	_start_sway()
+	_update_sway()
+	_rest = _read_rest()
+	_reaction = &""
+	var options := _find_animations("scored_" if _won else "missed_")
+	if not options.is_empty():
+		_reaction = options.pick_random()
+		_mood = _read_mood(_reaction)
 	_lives.react(_won)
 	if not _won:
 		_darken_background()
-	var options := _find_animations("missed_")
-	if _won or options.is_empty():
+
+func _react() -> void:
+	_mood = {}
+	if _reaction == &"":
 		return
-	var id: StringName = options.pick_random()
+	var id := _reaction
 	var length := _anim.get_animation(id).length
 	var start := _cue_start + roundf(_cue_time / BEAT) * BEAT
-	_update_sway()
 	_swaying = false
-	var rest := _read_pose(id)
+	if _won:
+		get_tree().create_timer(LAND_BEATS * BEAT).timeout.connect(_interlude.celebrate)
 	_anim.play(id)
 	_anim.seek(maxf(_music.get_heard_time() - start, 0.0), true)
 	while _music.playing and _music.get_heard_time() < start + length:
@@ -373,15 +394,31 @@ func _react() -> void:
 			return
 	_anim.play(id)
 	_anim.seek(length, true)
-	_blend_sway(rest, start + length)
+	_blend_sway(start + length)
+
+func _read_mood(id: StringName) -> Dictionary:
+	var mood := {}
+	var animation := _anim.get_animation(id)
+	for track in animation.get_track_count():
+		var path := animation.track_get_path(track)
+		if path.get_concatenated_subnames() == &"part":
+			mood[path] = animation.track_get_key_value(track, 0)
+	return mood
+
+func _read_rest() -> Dictionary:
+	var rest := {}
+	for prefix in ["score_", "scored_", "missed_", "speed_up_"]:
+		for id in _find_animations(prefix):
+			rest.merge(_read_pose(id))
+	return rest
 
 func _read_pose(id: StringName) -> Dictionary:
 	var pose := {}
-	for animation: Animation in [_anim.get_animation(id), _anim.get_animation(_sway)]:
-		for track in animation.get_track_count():
-			if animation.track_get_type(track) in [Animation.TYPE_VALUE, Animation.TYPE_BEZIER]:
-				var path := animation.track_get_path(track)
-				pose[path] = _get_value(path)
+	var animation := _anim.get_animation(id)
+	for track in animation.get_track_count():
+		if animation.track_get_type(track) in [Animation.TYPE_VALUE, Animation.TYPE_BEZIER]:
+			var path := animation.track_get_path(track)
+			pose[path] = _get_value(path)
 	return pose
 
 func _get_value(path: NodePath) -> Variant:
@@ -428,7 +465,7 @@ func _darken_background() -> void:
 	background.visible = true
 	background.modulate.a = 1.0
 	var tween := create_tween()
-	tween.tween_property(background, "modulate:a", 0.0, BEAT).set_delay(CYCLE)
+	tween.tween_property(background, "modulate:a", 0.0, BEAT).set_delay(CYCLE + CRUMPLE_BEATS * BEAT)
 	tween.tween_callback(background.hide)
 
 func _sync_lives() -> void:
@@ -454,18 +491,6 @@ func _show_flash(won: bool) -> void:
 	_flash.modulate.a = 1.0
 	Sfx.play(self, WIN_SOUND if won else LOSE_SOUND)
 	create_tween().tween_property(_flash, "modulate:a", 0.0, _group_style().result_time)
-
-func _round_text() -> String:
-	if GameManager.round_total > 0:
-		return "ROUND %d / %d" % [mini(GameManager.round_number, GameManager.round_total), GameManager.round_total]
-	return "ROUND %d" % GameManager.round_number
-
-func _kind_title(kind: int) -> String:
-	if kind == GameManager.Kind.BOSS:
-		return "BOSS"
-	if kind == GameManager.Kind.SPECIAL:
-		return "SPECIAL"
-	return ""
 
 func _group_style() -> GroupData:
 	if GameManager.mode == GameManager.Mode.STORY and GameManager.current_group:

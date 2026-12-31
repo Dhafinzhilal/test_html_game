@@ -10,15 +10,19 @@ const MUSIC_VOLUME_DB := 2.0
 const SILENT_DB := -50.0
 const SLIDE_TIME := 0.35
 const HINT_TIME := 0.7
-const HINT_FADE := 0.35
+const HINT_FADE := 0.55
+const LOGIN_CHECKS := 20
+const LOGIN_CHECK_TIME := 0.5
 const KEYBOARD_HINT := "PRESS ANYTHING TO START!"
 const TOUCH_HINT := "TAP ANYWHERE TO START!"
 const FOCUS_ACTIONS: Array[StringName] = [&"ui_focus_next", &"ui_focus_prev", &"ui_left", &"ui_right", &"ui_up", &"ui_down"]
 
 @onready var _home: Control = $Home
 @onready var _hint: Label = $Home/Hint
+@onready var _title: TitleLettering = $Home/Title
 @onready var _settings: Control = $Settings
 @onready var _credits: Control = $Credits
+@onready var _scores: Control = $Leaderboard
 
 var _music := SongPlayer.new(MUSIC)
 var _page: Control
@@ -32,13 +36,39 @@ func _ready() -> void:
 	_music.play_from(0.0)
 	$Home/Buttons/Endless.pressed.connect(_play_endless)
 	$Home/Settings.pressed.connect(_show_page.bind(_settings))
+	$Home/Leaderboard.pressed.connect(_show_page.bind(_scores))
 	$Home/Buttons/Credits.pressed.connect(_show_page.bind(_credits))
 	$Home/Test.visible = OS.is_debug_build()
 	$Home/Test.pressed.connect(_leave.bind(TEST_PATH))
 	_settings.closed.connect(_show_page.bind(_home))
+	_scores.closed.connect(_show_page.bind(_home))
 	_credits.closed.connect(_show_page.bind(_home))
 	_page = _home
+	_title.song = _music
+	_back_icon($Home/Settings)
+	_back_icon($Home/Leaderboard)
 	_blink_hint()
+	$Home/Login.pressed.connect(PlayLoop.login)
+	_check_login()
+
+func _check_login() -> void:
+	PlayLoop.request_player(false)
+	for i in LOGIN_CHECKS:
+		await get_tree().create_timer(LOGIN_CHECK_TIME).timeout
+		$Home/Login.visible = PlayLoop.is_guest()
+		if PlayLoop.is_name_denied():
+			Leaderboard.forget_online_names()
+			return
+
+func _back_icon(button: Button) -> void:
+	var shape := SketchShape.make(SketchShape.Kind.CIRCLE, button.size, SketchStyle.PAPER)
+	shape.scribble = false
+	shape.scribble_base = 1.0
+	shape.outline_color = SketchStyle.INK
+	shape.show_behind_parent = true
+	shape.position = button.size * 0.5
+	button.add_child(shape, false, INTERNAL_MODE_FRONT)
+	button.move_child(shape, 0)
 
 func _input(event: InputEvent) -> void:
 	if _heard_input or not event.is_pressed():

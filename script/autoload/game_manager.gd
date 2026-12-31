@@ -15,14 +15,20 @@ signal game_over(mode: Mode, wins: int)
 const GROUP_PATHS: Array[String] = []
 const MAX_LIVES := 4
 const BOSS_PENALTY := 3
+const WIN_POINTS := 100
+const BOSS_POINTS := 500
+const LIFE_POINTS := 100
+const ENDLESS_SPEED_RESET := 20
 const FIRST_BOSS_FLAG := "first_boss_cleared"
 
 var groups: Array[GroupData] = []
 var mode := Mode.STORY
 var lives := MAX_LIVES
 var wins := 0
+var score := 0
 var speed := 1.0
 var keep_lives_display := false
+var keep_score := false
 var round_number := 0
 var round_total := 0
 var current_group: GroupData
@@ -66,9 +72,18 @@ func start_story() -> void:
 func finish_story() -> void:
 	story_ended.emit()
 
+func continue_endless() -> void:
+	mode = Mode.ENDLESS
+	keep_score = true
+	if groups.is_empty():
+		groups.append(current_group)
+
 func start_endless() -> void:
 	mode = Mode.ENDLESS
 	wins = 0
+	if not keep_score:
+		score = 0
+	keep_score = false
 	speed = 1.0
 	_set_lives(MAX_LIVES)
 	round_number = 0
@@ -81,9 +96,10 @@ func start_endless() -> void:
 		return
 	_next_round()
 
-func report_result(won: bool) -> void:
+func report_result(won: bool, time_ratio := 0.0) -> void:
 	if won:
 		wins += 1
+		score += _points(time_ratio)
 	match _current.kind:
 		Kind.ORDERED:
 			if not won:
@@ -108,6 +124,7 @@ func _begin_group(group: GroupData) -> void:
 		return
 	current_group = group
 	wins = 0
+	score = 0
 	speed = 1.0
 	_set_lives(MAX_LIVES)
 	_queue = _build_queue(group)
@@ -163,7 +180,12 @@ func _clear_group() -> void:
 	else:
 		group_cleared.emit(current_group)
 
+func _points(time_ratio: float) -> int:
+	var points := BOSS_POINTS if _current.kind == Kind.BOSS else WIN_POINTS
+	return roundi(points * (1.0 + time_ratio) * speed)
+
 func _on_boss_cleared() -> void:
+	score += lives * LIFE_POINTS
 	if current_group.kind == GroupData.Kind.STARTER:
 		SaveData.set_flag(FIRST_BOSS_FLAG, true)
 
@@ -196,7 +218,10 @@ func _speed() -> float:
 	var settings := _endless_settings if mode == Mode.ENDLESS else current_group
 	if settings.speed_up_every <= 0:
 		return 1.0
-	var steps := floori(float(round_number - 1) / settings.speed_up_every)
+	var rounds := round_number - 1
+	if mode == Mode.ENDLESS:
+		rounds %= ENDLESS_SPEED_RESET
+	var steps := floori(float(rounds) / settings.speed_up_every)
 	return minf(1.0 + steps * settings.speed_step, settings.speed_max)
 
 func _set_lives(value: int) -> void:

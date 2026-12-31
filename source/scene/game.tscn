@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://e8oyy5qxb0d0" path="res://script/local/game_sandbox.gd" id="sandbox_script"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
 [ext_resource type="Script" path="res://script/local/paper_ball.gd" id="paper_ball"]
+[ext_resource type="Script" path="res://script/local/control_hint.gd" id="control_hint"]
 
 [node name="Game" type="Control" unique_id=1092763277]
 layout_mode = 3
@@ -107,24 +108,7 @@ grow_vertical = 2
 layout_mode = 1
 interlude_mode = true
 
-[node name="KindLabel" type="Label" parent="Prep" unique_id=87127155]
-material = ExtResource("sketch_text")
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -620.0
-offset_top = -488.0
-offset_right = -140.0
-offset_bottom = -438.0
-theme_override_colors/font_color = Color(0.85, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 52
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Objective" parent="Prep" unique_id=1324180325 instance=ExtResource("4_burst")]
+[node name="Notice" parent="Prep" unique_id=1324180325 instance=ExtResource("4_burst")]
 z_index = 6
 layout_mode = 1
 anchors_preset = 7
@@ -142,24 +126,25 @@ font_size = 72
 outline_size = 12
 text_area = Vector2(0.66, 0.6)
 
-[node name="RoundTitle" type="Label" parent="Prep" unique_id=70106149]
-material = ExtResource("sketch_text")
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -620.0
-offset_top = -185.0
-offset_right = -140.0
-offset_bottom = -115.0
-theme_override_font_sizes/font_size = 52
-text = "ROUND 1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="PaperBall" type="Node2D" parent="." node_paths=PackedStringArray("screen_copy")]
 z_index = 20
 script = ExtResource("paper_ball")
 screen_copy = NodePath("../ScreenCopy")
+
+[node name="Objective" parent="." instance=ExtResource("4_burst")]
+z_index = 30
+layout_mode = 1
+offset_left = -560.0
+offset_top = -250.0
+offset_right = 560.0
+offset_bottom = 144.0
+font_size = 128
+min_font_size = 64
+outline_size = 14
+text_area = Vector2(0.62, 0.54)
+from_scale = 1.7
+pop_duration = 0.24
+
+[node name="Hint" type="Node2D" parent="Objective"]
+position = Vector2(560, 440)
+script = ExtResource("control_hint")

@@ -15,6 +15,8 @@ extends Sprite2D
 		part = value
 		_apply()
 
+var back_material: Material = SketchStyle.BACK_MATERIAL
+
 var _back: Sprite2D
 
 func _validate_property(property: Dictionary) -> void:
@@ -39,7 +41,7 @@ func _apply_back() -> void:
 		return
 	if _back == null:
 		_back = Sprite2D.new()
-		_back.material = SketchStyle.BACK_MATERIAL
+		_back.material = back_material
 		_back.show_behind_parent = true
 		add_child(_back, false, INTERNAL_MODE_BACK)
 	_back.texture = preset.back

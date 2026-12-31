@@ -5,8 +5,10 @@ signal decided(won: bool)
 signal finished(won: bool)
 
 enum AfterResult { WAIT, SKIP }
+enum Gesture { TAP, DRAG, SWIPE, RUB, SHAKE }
 
 @export var instruction := ""
+@export var gesture := Gesture.TAP
 @export var duration := 4.0
 @export var win_on_timeout := false
 @export var grow_step := 1
@@ -26,6 +28,7 @@ enum AfterResult { WAIT, SKIP }
 @export var frame_art: Texture2D
 
 var appearance := 1
+var decided_ratio := 0.0
 
 var _music: SongPlayer
 var _timer: Timer
@@ -122,6 +125,7 @@ func _decide(won: bool) -> void:
 		return
 	_done = true
 	_won = won
+	decided_ratio = get_time_ratio()
 	set_process_input(false)
 	decided.emit(won)
 	var after := after_win if won else after_lose
