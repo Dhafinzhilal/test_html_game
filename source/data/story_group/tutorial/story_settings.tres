@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" path="res://script/global/group_data.gd" id="1_group"]
 [ext_resource type="Script" path="res://script/global/transition_config.gd" id="2_transition"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/tap_target.tscn" id="3_tap"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/dont_touch.tscn" id="4_dont"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/pick_star.tscn" id="5_pick"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/hold_it.tscn" id="6_hold"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/mash_it.tscn" id="7_mash"]
-[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/tap_boss.tscn" id="8_boss"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/star_gazer.tscn" id="10_star_gazer"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/focus_card.tscn" id="11_focus_card"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/erase_board.tscn" id="12_erase_board"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/fruit_slice.tscn" id="13_fruit_slice"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/shake_tree.tscn" id="14_shake_tree"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/organize_dolls.tscn" id="15_organize_dolls"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/smile_photo.tscn" id="16_smile_photo"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/copy_drawing.tscn" id="17_copy_drawing"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/meet_me.tscn" id="18_meet_me"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/midnight_meal.tscn" id="8_boss"]
+[ext_resource type="PackedScene" path="res://source/scene/story_group/tutorial/microgame/pluck_flower.tscn" id="19_pluck_flower"]
 
 [sub_resource type="Resource" id="Transition_1"]
 script = ExtResource("2_transition")
@@ -19,10 +24,10 @@ script = ExtResource("1_group")
 id = &"tutorial"
 title = "Tutorial"
 kind = 2
-normal_games = Array[PackedScene]([ExtResource("3_tap"), ExtResource("4_dont"), ExtResource("5_pick"), ExtResource("6_hold")])
-special_games = Array[PackedScene]([ExtResource("7_mash")])
+normal_games = Array[PackedScene]([ExtResource("10_star_gazer"), ExtResource("11_focus_card"), ExtResource("12_erase_board"), ExtResource("13_fruit_slice"), ExtResource("14_shake_tree"), ExtResource("15_organize_dolls"), ExtResource("16_smile_photo"), ExtResource("19_pluck_flower")])
+special_games = Array[PackedScene]([ExtResource("17_copy_drawing"), ExtResource("18_meet_me")])
 boss = ExtResource("8_boss")
-normal_count = 8
+normal_count = 10
 special_every = 4
 speed_up_every = 4
 speed_step = 0.1

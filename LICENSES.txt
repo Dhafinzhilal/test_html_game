@@ -2,6 +2,7 @@ LICENSES AND CREDITS
 ====================
 
 Add every new third-party asset here: one subsection under its section, and its credit line in the portal list below.
+The in-game credits page has its own list: update CREDITS in script/menu/credits_page.gd too.
 
 
 PORTAL CREDIT LINES (paste into the game description)
@@ -10,8 +11,10 @@ Font: Gloria Hallelujah by Kimberly Geswein (SIL OFL 1.1)
 Sound: "Slide whistle down 01" by Joe DeShon (Freesound), CC BY 3.0, modified (trimmed, reversed, time-stretched)
 Texture: designed by benzoix - Magnific.com (https://www.magnific.com)
 Music: Hamster Haven (c) 2024 by Aila Scott is licensed under CC BY 4.0
+Music: "Forgiveness", "Which Cup", "Hi Cycle", "Fast Food", "Annoying", "Goofus Doofus", "Four Square", "Ditty", "Hallow", "Wayfinding" and "Basement" by Studio Meow Meow (CC BY 4.0), https://thricedotted.itch.io/looptober-variety-pack-2021, modified (shortened, mono, pitch, tempo and volume adjusted)
+Photo: "Bawang goreng" by Sakurai Midori (Wikimedia Commons), CC BY 3.0, modified (cut out, resized)
 
-Not credited because they need no attribution: Okcok font (Public Domain), the sound effects pack (CC0), the game music "Wacky Wobblings" (CC0), the hand-drawn art and the shaders (original work).
+Not credited because they need no attribution: Okcok font (Public Domain), the sound effects pack (CC0), the game music "Wacky Wobblings" (CC0), the other photos (CC0 or public domain, see 3.4), the hand-drawn art and the shaders (original work).
 
 
 1. FONTS
@@ -100,6 +103,19 @@ Changes:   wackywobblingsintro.ogg and wackywobblings.ogg joined into one OGG; l
            wacky_wobblings_cues.ogg is the same song rearranged into short cues with tools/make_music_cues.py
 Credit:    none required
 
+2.5 Microgame music
+-------------------
+Files:     source/asset/music/microgame/*.ogg
+Titles:    Forgiveness (star_gazer), Which Cup (focus_card), Hi Cycle (erase_board), Fast Food (fruit_slice),
+           Annoying (shake_tree), Goofus Doofus (organize_dolls), Four Square (smile_photo), Ditty (pluck_flower),
+           Hallow (copy_drawing), Wayfinding (meet_me), Basement (midnight_meal)
+Author:    Studio Meow Meow
+Source:    Looptober 2021 Variety Pack, https://thricedotted.itch.io/looptober-variety-pack-2021
+Licence:   CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (read on the source page)
+Changes:   cut to whole bars from the start of each track, mixed to mono, moved to the key and beat of Wacky Wobblings, volume adjusted,
+           converted from MP3 to OGG Vorbis (tools/make_microgame_music.py)
+Credit:    required: [Track Name] by Studio Meow Meow (CC BY) with a link to the source page
+
 
 3. ART
 ======
@@ -111,6 +127,13 @@ Files:     source/asset/character/body.png, faces.png, hands.png, sign_text.png,
 Author:    the project owner (hand-drawn in Procreate)
 Licence:   original work, no third-party material
 Changes:   paper background converted to transparency; text removed from sign_text.png and burst_original.png
+Credit:    none required
+
+3.1b Noodle bowl
+----------------
+File:      source/asset/story_group/tutorial/microgame/noodle_bowl.png
+Author:    the project owner (photo from the owner's phone library, drawn over in Procreate)
+Licence:   original work, no third-party material, as stated by the project owner
 Credit:    none required
 
 3.2 UI art
@@ -141,6 +164,48 @@ Licence:   Magnific "Free for commercial use WITH ATTRIBUTION" (licence certific
 Source:    https://www.magnific.com/free-photo/white-crumpled-paper-texture-background-design-space-white-tone_19107680.htm
 Changes:   cropped to 16:9, scaled to 1280x720, desaturated, levels adjusted, re-encoded as JPEG
 Credit:    Texture: designed by benzoix - Magnific.com
+
+3.4 Photos in the microgames
+----------------------------
+Folder:    source/asset/story_group/tutorial/microgame/photo/
+Changes:   cut out, resized and recoloured with tools/cut_photos.py
+Credit:    only onion.png needs one: "Bawang goreng" by Sakurai Midori, CC BY 3.0, modified (cut out, resized)
+
+packet.png      CC0 1.0        Naha Mama Pavilionz
+                https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E8%88%AA%E7%A9%BA_HongKong_Airlines_%E9%A3%9B%E6%A9%9F%E9%A4%90_in-flight_meal_food_%E8%93%AE%E8%93%89%E5%8C%85_Lotus_seed_bun_with_%E9%8B%81%E7%AE%94%E7%B4%99%E8%A2%8B_disposable_aluminium_foil_January_2025_R12S_02.jpg
+noodle.png      CC0 1.0        Ninosan
+                https://commons.wikimedia.org/wiki/File:Typical_instant_noodles_(1).jpg
+egg.png         Public domain  Pdcook
+                https://commons.wikimedia.org/wiki/File:Eggisprotein.jpg
+veggie.png      CC0 1.0        SarKaLay
+                https://commons.wikimedia.org/wiki/File:%E1%80%99%E1%80%AF%E1%80%94%E1%80%B7%E1%80%BA%E1%80%8A%E1%80%84%E1%80%BA%E1%80%B8%E1%80%96%E1%80%BC%E1%80%B0%E1%80%9B%E1%80%BD%E1%80%80%E1%80%BA.jpg
+veggie_cut.png  CC0 1.0        Daderot
+                https://commons.wikimedia.org/wiki/File:Bok_choy_-_Massachusetts.jpg
+onion.png       CC BY 3.0      Sakurai Midori
+                https://commons.wikimedia.org/wiki/File:Bawang_goreng.JPG
+pot.png         CC0 1.0        Nicbou
+                https://commons.wikimedia.org/wiki/File:Limescale-deposit-cooking-pot.jpg
+stove.png       CC0 1.0        Sisters.seamless
+                https://commons.wikimedia.org/wiki/File:Dark_grey_stainless_steel_heavily_scratched_worn_indented_top_edge_metal_surface_texture.jpg
+flame.png       Public domain  George Shuklin
+                https://commons.wikimedia.org/wiki/File:Gas_flame.jpg
+knob.png        CC0 1.0        Anonyme Frage
+                https://commons.wikimedia.org/wiki/File:Herdkn%C3%B6pfe.jpg
+board.png       CC0 1.0        Fructibus
+                https://commons.wikimedia.org/wiki/File:Wooden_cutting_board_2017.jpg
+foam.png        CC0 1.0        Patrick Tomasso
+                https://commons.wikimedia.org/wiki/File:Coffee_foam_bubbles_(Unsplash).jpg
+counter.png     CC0 1.0        ambientCG
+                https://ambientcg.com/a/Tiles107
+table.png       CC0 1.0        Charlotte Baglioni (Poly Haven)
+                https://polyhaven.com/a/hinoki_planks
+night.png       Public domain  Joshua Tree National Park
+                https://www.flickr.com/photos/115357548@N08/35703879576
+meadow.png      CC0 1.0        Alexander Scholten (Poly Haven)
+                https://polyhaven.com/a/evening_meadow
+field.png       CC0 1.0        Greg Zaal (Poly Haven)
+                https://polyhaven.com/a/cloud_layers
+
 
 
 4. SHADERS

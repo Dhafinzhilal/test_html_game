@@ -11,6 +11,7 @@ func _enter_tree() -> void:
 	AudioServer.add_bus()
 	var index := AudioServer.bus_count - 1
 	AudioServer.set_bus_name(index, _bus_name)
+	AudioServer.set_bus_send(index, GameSettings.SFX)
 	var effect := AudioEffectPitchShift.new()
 	effect.pitch_scale = stretch
 	effect.fft_size = fft_size

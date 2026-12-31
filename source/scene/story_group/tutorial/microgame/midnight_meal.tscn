@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/midnight_meal.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/basement.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/noodle_bowl.png" id="art_noodle_bowl"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/counter.png" id="photo_counter"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/table.png" id="photo_table"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/packet.png" id="photo_packet"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/noodle.png" id="photo_noodle"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/egg.png" id="photo_egg"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/veggie.png" id="photo_veggie"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/veggie_cut.png" id="photo_veggie_cut"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/onion.png" id="photo_onion"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/pot.png" id="photo_pot"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/stove.png" id="photo_stove"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/flame.png" id="photo_flame"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/knob.png" id="photo_knob"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/board.png" id="photo_board"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/foam.png" id="photo_foam"]
+
+[node name="MidnightMeal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "MIDNIGHT MEAL!"
+duration = 24.0
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 1.2
+background_color = Color(0.5, 0.55, 0.78, 1)
+meal_art = ExtResource("art_noodle_bowl")
+background = ExtResource("photo_counter")
+packet_art = ExtResource("photo_packet")
+veggie_art = ExtResource("photo_veggie")
+food_arts = Array[Texture2D]([ExtResource("photo_noodle"), ExtResource("photo_egg"), ExtResource("photo_veggie_cut"), ExtResource("photo_onion")])
+pot_food_arts = Array[Texture2D]([ExtResource("photo_noodle"), ExtResource("photo_egg"), ExtResource("photo_veggie_cut"), ExtResource("photo_onion")])
+pot_art = ExtResource("photo_pot")
+stove_art = ExtResource("photo_stove")
+flame_art = ExtResource("photo_flame")
+knob_art = ExtResource("photo_knob")
+board_art = ExtResource("photo_board")
+foam_art = ExtResource("photo_foam")
+table_art = ExtResource("photo_table")

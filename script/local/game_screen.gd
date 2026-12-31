@@ -9,6 +9,10 @@ const JINGLE_BEATS := 4
 const SPEED_UP_BEATS := 2
 const SLOW_DOWN_BEATS := 1
 const PREP_BEATS := 4
+const THROW_BEATS := 0.5
+const UNFOLD_BEATS := 1.0
+const CRUMPLE_BEATS := 1.0
+const PAPER_BEATS := THROW_BEATS + UNFOLD_BEATS
 const BLEND_STEPS := 4
 const SPEED_UP_SWAY := &"score_2"
 const WIN_COLOR := Color(0.3, 0.8, 0.35, 0.35)
@@ -21,7 +25,7 @@ const SPEED_UP_VOLUME_DB := -12.0
 const WIN_SOUND: AudioStream = preload("res://source/asset/sfx/clap/hand_clap_01.ogg")
 const LOSE_SOUND: AudioStream = preload("res://source/asset/sfx/squeak/squeak_02.ogg")
 const MUSIC: AudioStream = preload("res://source/asset/music/wacky_wobblings_cues.ogg")
-const MUSIC_VOLUME_DB := -8.0
+const MUSIC_VOLUME_DB := -2.0
 const CUE_START := {
 	&"intro": 0,
 	&"scored_main": 26,
@@ -43,16 +47,14 @@ const MAIN_CUES: Array[StringName] = [&"main", &"main_2", &"main_3"]
 @export var win_text := "NICE!"
 @export var lose_text := "MISS!"
 @export var speed_up_text := "SPEED UP!"
-@export var interlude_fade := 0.2
 
 @onready var _sandbox: GameSandbox = $Sandbox
 @onready var _stage: Control = $Stage
-@onready var _round_label: Label = $Hud/RoundLabel
-@onready var _speed_label: Label = $Hud/SpeedLabel
 @onready var _timer_back: ColorRect = $Hud/TimerBack
 @onready var _timer_fill: ColorRect = $Hud/TimerBack/TimerFill
 @onready var _flash: ColorRect = $Flash
 @onready var _result: ObjectiveBurst = $ResultBurst
+@onready var _paper: PaperBall = $PaperBall
 @onready var _prep: Control = $Prep
 @onready var _interlude: Control = $Prep/Interlude
 @onready var _round_title: Label = $Prep/RoundTitle
@@ -80,6 +82,7 @@ var _lives_busy := false
 var _shown_lives := -1
 var _pending_lives := -1
 var _played := 0
+var _appearances := {}
 
 func _ready() -> void:
 	GameManager.round_ready.connect(_on_round_ready)
@@ -113,19 +116,33 @@ func _process(delta: float) -> void:
 		return
 	_timer_fill.size.x = _timer_back.size.x * _microgame.get_time_ratio()
 
-func _on_round_ready(scene: PackedScene, kind: int, speed: float) -> void:
+func _on_round_ready(scene: PackedScene, kind: int, _next_speed: float) -> void:
 	var game := scene.instantiate() as MicroGameBase
+	_appearances[scene] = _appearances.get(scene, 0) + 1
+	game.appearance = _appearances[scene]
+	SongPlayer.prepare(game.music)
 	await _close_round(_next_cue())
 	await _show_prep(game.instruction, kind)
-	_round_label.text = _round_text()
-	_speed_label.text = "x%.2f" % speed
+	await _unfold(game)
+	_playing = true
+	game.start()
+
+func _unfold(game: MicroGameBase) -> void:
+	_timer_fill.size.x = _timer_back.size.x
 	_microgame = game
+	game.process_mode = PROCESS_MODE_DISABLED
 	_stage.add_child(game)
 	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	game.decided.connect(_show_flash)
 	game.finished.connect(_on_finished)
-	_playing = true
-	game.start()
+	game.open()
+	await _paper.throw_in(THROW_BEATS * BEAT)
+	await _paper.unfold(UNFOLD_BEATS * BEAT)
+	_stop_music(_group_style().fade_transition_music)
+	_prep.visible = false
+	_paper.hide_paper()
+	_swaying = false
+	_objective.hide_burst()
 
 func _on_finished(won: bool) -> void:
 	_playing = false
@@ -157,7 +174,16 @@ func _close_round(cue: StringName) -> void:
 	if _microgame == null:
 		return
 	_play_cue(cue, _group_style().fade_transition_music)
-	await _show_result(_won)
+	_result.show_text(win_text if _won else lose_text, WIN_TINT if _won else LOSE_TINT)
+	await get_tree().create_timer(_group_style().result_time).timeout
+
+func _crumple() -> void:
+	if _microgame == null:
+		return
+	_prep.visible = true
+	await _paper.crumple(CRUMPLE_BEATS * BEAT)
+	_paper.throw_away()
+	_result.hide_burst()
 	_microgame.queue_free()
 	_microgame = null
 
@@ -200,7 +226,7 @@ func _show_prep(text: String, kind: int) -> void:
 		_pick_sway()
 		_start_sway()
 		_react()
-	await _fade_prep(true)
+	await _crumple()
 	if _played == 0:
 		await _play_opening()
 	else:
@@ -222,13 +248,9 @@ func _show_prep(text: String, kind: int) -> void:
 	if _played == 0:
 		await _play_score()
 	else:
-		await _wait_cue(beats + PREP_BEATS)
+		await _wait_cue(beats + PREP_BEATS - PAPER_BEATS)
 	while _lives_busy:
 		await get_tree().process_frame
-	_stop_music(style.fade_transition_music)
-	await _fade_prep(false)
-	_swaying = false
-	_objective.hide_burst()
 
 func _show_speed_up() -> void:
 	_speed_up = false
@@ -248,7 +270,7 @@ func _show_ending(text: String) -> void:
 	_pick_sway()
 	_start_sway()
 	_react()
-	await _fade_prep(true)
+	await _crumple()
 	await _wait_cue(JINGLE_BEATS - SLOW_DOWN_BEATS)
 	_sandbox.ramp_to(1.0, SLOW_DOWN_BEATS * BEAT)
 	await _wait_cue(JINGLE_BEATS)
@@ -275,7 +297,7 @@ func _play_score() -> void:
 	_anim.advance(0.0)
 	await _anim.animation_finished
 	_start_sway()
-	await get_tree().create_timer(SCORE_TIME - _anim.get_animation("score_pre").length).timeout
+	await get_tree().create_timer(SCORE_TIME - PAPER_BEATS * BEAT - _anim.get_animation("score_pre").length).timeout
 
 func _pick_sway() -> void:
 	var options := _find_animations("score_")
@@ -378,7 +400,7 @@ func _play_cue(id: StringName, fade: float) -> void:
 	_music.play_from(_cue_start)
 	_fade_music(db_to_linear(MUSIC_VOLUME_DB), fade)
 
-func _wait_cue(beats: int) -> void:
+func _wait_cue(beats: float) -> void:
 	while _cue_time < beats * BEAT:
 		await get_tree().process_frame
 
@@ -409,18 +431,6 @@ func _darken_background() -> void:
 	tween.tween_property(background, "modulate:a", 0.0, BEAT).set_delay(CYCLE)
 	tween.tween_callback(background.hide)
 
-func _fade_prep(show: bool) -> void:
-	if show == (_prep.visible and _prep.modulate.a >= 1.0):
-		return
-	if show:
-		_prep.modulate.a = 0.0 if not _prep.visible else _prep.modulate.a
-		_prep.visible = true
-	var tween := create_tween()
-	tween.tween_property(_prep, "modulate:a", 1.0 if show else 0.0, interlude_fade)
-	await tween.finished
-	if not show:
-		_prep.visible = false
-
 func _sync_lives() -> void:
 	if _lives_busy:
 		return
@@ -445,11 +455,6 @@ func _show_flash(won: bool) -> void:
 	Sfx.play(self, WIN_SOUND if won else LOSE_SOUND)
 	create_tween().tween_property(_flash, "modulate:a", 0.0, _group_style().result_time)
 
-func _show_result(won: bool) -> void:
-	_result.show_text(win_text if won else lose_text, WIN_TINT if won else LOSE_TINT)
-	await get_tree().create_timer(_group_style().result_time).timeout
-	_result.hide_burst()
-
 func _round_text() -> String:
 	if GameManager.round_total > 0:
 		return "ROUND %d / %d" % [mini(GameManager.round_number, GameManager.round_total), GameManager.round_total]
@@ -465,4 +470,6 @@ func _kind_title(kind: int) -> String:
 func _group_style() -> GroupData:
 	if GameManager.mode == GameManager.Mode.STORY and GameManager.current_group:
 		return GameManager.current_group
+	if not GameManager.groups.is_empty():
+		return GameManager.groups[0]
 	return _default_style

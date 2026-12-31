@@ -18,7 +18,7 @@ const GROUP_PATH := "res://source/data/story_group/tutorial/story_settings.tres"
 const MUSIC: AudioStream = preload("res://source/asset/music/hamster_haven.ogg")
 const PARTY_BLOWER: AudioStream = preload("res://source/asset/sfx/party/party_blower.ogg")
 const MUSIC_BPM := 90.0
-const MUSIC_VOLUME_DB := -4.0
+const MUSIC_VOLUME_DB := 2.0
 const MUSIC_FADE := 0.6
 const HANDOFF_TIME := 0.375
 const RIG_PIVOT := Vector2(662.0, 720.0)
@@ -44,7 +44,7 @@ const INTRO: Array[Dictionary] = [
 	{"text": "You have 4 lives.", "anim": &"talk_5", "hands_stay": true, "on_start": &"_show_lives", "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
 	{"text": "Every time you fail, you lose one.", "anim": &"talk_6", "on_revealed": &"_lose_one", "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
 	{"text": "Don't worry, this isn't hard.", "anim": &"talk_2", "art": [&"Gamepad"], "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
-	{"text": "As long you follow the objective.", "anim": &"talk_7", "hands_stay": true, "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
+	{"text": "As long as you follow the objective.", "anim": &"talk_7", "hands_stay": true, "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
 	{"text": "Alright, let's get started!", "anim": &"hello", "hands_stay": true, "bubble": BubbleChat.Place.ABOVE, "size_rig": Vector2(2.1, 2.1), "position_rig": Vector2(0, 0)},
 ]
 
@@ -77,6 +77,7 @@ func _ready() -> void:
 	_place_rig()
 	ScreenFit.pin(_lives, ScreenFit.TOP_CENTER)
 	ScreenFit.pin(_illustration, ScreenFit.BOTTOM_CENTER)
+	ScreenFit.pin(_confetti, ScreenFit.BOTTOM_CENTER)
 	if interlude_mode:
 		_bubble.visible = false
 		return

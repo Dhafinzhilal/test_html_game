@@ -15,6 +15,8 @@ extends Sprite2D
 		part = value
 		_apply()
 
+var _back: Sprite2D
+
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "part" and preset:
 		property.hint = PROPERTY_HINT_ENUM
@@ -30,3 +32,17 @@ func _apply() -> void:
 	region_enabled = true
 	region_rect = found.region
 	offset = -found.pivot
+	_apply_back()
+
+func _apply_back() -> void:
+	if preset.back == null or Engine.is_editor_hint():
+		return
+	if _back == null:
+		_back = Sprite2D.new()
+		_back.material = SketchStyle.BACK_MATERIAL
+		_back.show_behind_parent = true
+		add_child(_back, false, INTERNAL_MODE_BACK)
+	_back.texture = preset.back
+	_back.region_enabled = true
+	_back.region_rect = region_rect
+	_back.offset = offset

@@ -1,0 +1,12 @@
+[gd_resource type="AtlasTexture" script_class="MaskedArt" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://script/global/masked_art.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_5.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/mask/cloud_5.png" id="3_mask"]
+
+[resource]
+script = ExtResource("1_script")
+mask = ExtResource("3_mask")
+outline_color = Color(0.25, 0.32, 0.5, 1)
+fill_color = Color(0.78, 0.84, 0.95, 1)
+atlas = ExtResource("2_art")

@@ -3,6 +3,7 @@ class_name AtlasPreset
 extends Resource
 
 @export var texture: Texture2D
+@export var back: Texture2D
 @export var parts: Array[AtlasPart] = []
 
 func get_part_names() -> PackedStringArray:

@@ -7,6 +7,7 @@ enum Style { POP, FADE, SLIDE, SPIN, NONE }
 const FRAMES := {
 	&"Runner": ["run_1", "run_2", "run_3", "run_2"],
 	&"Clapper": ["clap_1", "clap_2", "clap_3", "clap_2"],
+	&"Clock": ["clock_1", "clock_1", "clock_2", "clock_2", "clock_3", "clock_3", "clock_4", "clock_4"],
 }
 const TILT := {
 	&"Dice": [-0.18, -0.18, 0.1, 0.1, -0.06, -0.06, 0.18, 0.18],

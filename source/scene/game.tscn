@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bk4q1p0deix84" path="res://source/scene/story_group/tutorial/tutorial.tscn" id="5_interlude"]
 [ext_resource type="Script" uid="uid://e8oyy5qxb0d0" path="res://script/local/game_sandbox.gd" id="sandbox_script"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
+[ext_resource type="Script" path="res://script/local/paper_ball.gd" id="paper_ball"]
 
 [node name="Game" type="Control" unique_id=1092763277]
 layout_mode = 3
@@ -54,31 +55,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="RoundLabel" type="Label" parent="Hud" unique_id=1466853300]
-material = ExtResource("sketch_text")
-layout_mode = 0
-offset_left = 28.0
-offset_top = 14.0
-offset_right = 428.0
-offset_bottom = 74.0
-theme_override_font_sizes/font_size = 44
-text = "ROUND 1"
-
-[node name="SpeedLabel" type="Label" parent="Hud" unique_id=1514396790]
-material = ExtResource("sketch_text")
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -228.0
-offset_top = 14.0
-offset_right = -28.0
-offset_bottom = 74.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 44
-text = "x1.00"
-horizontal_alignment = 2
-
 [node name="TimerBack" type="ColorRect" parent="Hud" unique_id=657039293]
 material = ExtResource("sketch_text")
 layout_mode = 1
@@ -113,7 +89,13 @@ mouse_filter = 2
 [node name="ResultBurst" parent="." unique_id=1204495737 instance=ExtResource("4_burst")]
 layout_mode = 1
 
+[node name="ScreenCopy" type="BackBufferCopy" parent="."]
+visible = false
+z_index = 11
+copy_mode = 2
+
 [node name="Prep" type="Control" parent="." unique_id=1021609752]
+z_index = 12
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -127,27 +109,33 @@ interlude_mode = true
 
 [node name="KindLabel" type="Label" parent="Prep" unique_id=87127155]
 material = ExtResource("sketch_text")
-layout_mode = 0
-offset_left = 20.0
-offset_top = 232.0
-offset_right = 500.0
-offset_bottom = 282.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = -488.0
+offset_right = -140.0
+offset_bottom = -438.0
 theme_override_colors/font_color = Color(0.85, 0.3, 0.3, 1)
 theme_override_font_sizes/font_size = 52
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Objective" parent="Prep" unique_id=1324180325 instance=ExtResource("4_burst")]
+z_index = 6
 layout_mode = 1
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -77.0
-offset_top = 285.0
-offset_right = 608.0
-offset_bottom = 525.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -717.0
+offset_top = -435.0
+offset_right = -32.0
+offset_bottom = -195.0
 grow_horizontal = 1
 grow_vertical = 1
 font_size = 72
@@ -156,12 +144,22 @@ text_area = Vector2(0.66, 0.6)
 
 [node name="RoundTitle" type="Label" parent="Prep" unique_id=70106149]
 material = ExtResource("sketch_text")
-layout_mode = 0
-offset_left = 20.0
-offset_top = 535.0
-offset_right = 500.0
-offset_bottom = 605.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -620.0
+offset_top = -185.0
+offset_right = -140.0
+offset_bottom = -115.0
 theme_override_font_sizes/font_size = 52
 text = "ROUND 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PaperBall" type="Node2D" parent="." node_paths=PackedStringArray("screen_copy")]
+z_index = 20
+script = ExtResource("paper_ball")
+screen_copy = NodePath("../ScreenCopy")

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/organize_dolls.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/goofus_doofus.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/circle.tres" id="art_circle"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/square.tres" id="art_square"]
+
+[node name="OrganizeDolls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "ORGANIZE!"
+duration = 8.0
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 0.8
+doll_arts = Array[Texture2D]([ExtResource("art_star"), ExtResource("art_circle"), ExtResource("art_square")])

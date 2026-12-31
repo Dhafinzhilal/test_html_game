@@ -10,6 +10,9 @@ const EDGE = process.env.BROWSER_EXE || "C:/Program Files (x86)/Microsoft/Edge/A
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm" };
 const SHOT_EVERY = 5000;
 const TAP_EVERY = 700;
+const PLAY_BUTTON = { x: 270, y: 260 };
+const CENTER = { x: 640, y: 360 };
+const MENU_MS = 8000;
 const GAP_MS = 200;
 
 const HOOK = `(() => {
@@ -86,8 +89,9 @@ async function main() {
 		let shotAt = SHOT_EVERY;
 		while (Date.now() - start < seconds * 1000) {
 			await sleep(TAP_EVERY);
+			const point = Date.now() - start < MENU_MS ? PLAY_BUTTON : CENTER;
 			for (const type of ["mousePressed", "mouseReleased"])
-				await send("Input.dispatchMouseEvent", { type, x: 640, y: 360, button: "left", clickCount: 1 });
+				await send("Input.dispatchMouseEvent", { type, ...point, button: "left", clickCount: 1 });
 			if (Date.now() - start > shotAt) {
 				shotAt += SHOT_EVERY;
 				const image = await send("Page.captureScreenshot", { format: "png" });

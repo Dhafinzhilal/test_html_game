@@ -127,7 +127,7 @@ const SHOW_IF := {
 @export_range(-40.0, 6.0, 0.5) var blip_volume_db := -10.0
 @export_range(0.5, 2.0, 0.01) var blip_pitch_min := 0.95
 @export_range(0.5, 2.0, 0.01) var blip_pitch_max := 1.05
-@export var blip_bus: StringName = &"Master"
+@export var blip_bus: StringName = &"Sfx"
 
 @export_group("Advance")
 @export var advance_mode := Advance.TAP

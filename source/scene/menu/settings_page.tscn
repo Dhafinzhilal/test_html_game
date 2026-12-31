@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/menu/settings_page.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://hevyufc73vtb" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://script/local/sketch_button.gd" id="3_button"]
+[ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="4_text"]
+[ext_resource type="Script" path="res://script/local/sketch_slider.gd" id="5_slider"]
+
+[node name="SettingsPage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(220, 88)
+layout_mode = 1
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 252.0
+offset_bottom = 116.0
+text = "BACK"
+script = ExtResource("3_button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
+
+[node name="Title" type="Label" parent="."]
+material = ExtResource("4_text")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 124.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 92
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -180.0
+offset_right = 480.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Music" type="HBoxContainer" parent="Panel/Rows"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Panel/Rows/Music"]
+material = ExtResource("4_text")
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "MUSIC"
+horizontal_alignment = 0
+
+[node name="Slider" type="Control" parent="Panel/Rows/Music"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+script = ExtResource("5_slider")
+
+[node name="Percent" type="Label" parent="Panel/Rows/Music"]
+material = ExtResource("4_text")
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Sound" type="HBoxContainer" parent="Panel/Rows"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Panel/Rows/Sound"]
+material = ExtResource("4_text")
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "SOUND"
+horizontal_alignment = 0
+
+[node name="Slider" type="Control" parent="Panel/Rows/Sound"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+script = ExtResource("5_slider")
+
+[node name="Percent" type="Label" parent="Panel/Rows/Sound"]
+material = ExtResource("4_text")
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Fullscreen" type="HBoxContainer" parent="Panel/Rows"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Panel/Rows/Fullscreen"]
+material = ExtResource("4_text")
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "FULL SCREEN"
+horizontal_alignment = 0
+
+[node name="Button" type="Button" parent="Panel/Rows/Fullscreen"]
+custom_minimum_size = Vector2(240, 96)
+layout_mode = 2
+text = "OFF"
+script = ExtResource("3_button")
+fill_color = Color(0.7, 0.88, 0.97, 1)

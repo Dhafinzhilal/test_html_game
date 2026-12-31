@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://so4odh88i7l5" path="res://source/asset/ui/burst.png" id="2_burst"]
 [ext_resource type="Material" uid="uid://bp3l4tbdt2k3l" path="res://source/asset/shader/sketch_sprite_material.tres" id="3_sprite"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="4_text"]
+[ext_resource type="Texture2D" path="res://source/asset/ui/burst_back.png" id="5_back"]
+[ext_resource type="Material" path="res://source/asset/shader/paper_back_material.tres" id="6_back"]
 
 [node name="ObjectiveBurst" type="Control" unique_id=1590436788]
 layout_mode = 3
@@ -20,6 +22,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+
+[node name="Back" type="TextureRect" parent="."]
+material = ExtResource("6_back")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_back")
+expand_mode = 1
 
 [node name="Burst" type="TextureRect" parent="." unique_id=220733351]
 material = ExtResource("3_sprite")

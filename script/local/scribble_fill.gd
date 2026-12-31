@@ -112,6 +112,7 @@ func _generate() -> void:
 			"size": Vector2(length, length * tex.get_height() / tex.get_width()),
 			"alpha": opacity * rng.randf_range(0.7, 1.0),
 		})
+	_strokes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.tex.get_rid() < b.tex.get_rid())
 
 func _inside(point: Vector2) -> bool:
 	return Geometry2D.is_point_in_polygon(point, _polygon)

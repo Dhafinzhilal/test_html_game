@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/pluck_flower.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/ditty.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/flower_1.tres" id="art_flower_1"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/flower_2.tres" id="art_flower_2"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/flower_3.tres" id="art_flower_3"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/meadow.png" id="photo_meadow"]
+
+[node name="PluckFlower" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "PLUCK THE FLOWER!"
+duration = 5.0
+grow_step = 2
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 0.8
+background_color = Color(0.8, 0.92, 0.75, 1)
+flower_arts = Array[Texture2D]([ExtResource("art_flower_1"), ExtResource("art_flower_2"), ExtResource("art_flower_3")])
+background = ExtResource("photo_meadow")

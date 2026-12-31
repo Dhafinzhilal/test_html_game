@@ -16,6 +16,8 @@ OUT_DIR = os.path.join(BUILD, "prod")
 OUT_ZIP = os.path.join(BUILD, "game_prod.zip")
 GODOT = os.environ.get("GODOT", "D:/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe")
 PRESET_NAME = "Web"
+TEMPLATE = os.environ.get("WEB_TEMPLATE", "D:/Godot/godot-web-template/web_release.zip")
+MISSING_CLASSES = os.path.join(PROJECT, "tools", "web_template", "missing_classes.txt")
 ASSET_DIR = "source/asset"
 SKIP_DIRS = {".git", ".claude", "build", "__pycache__"}
 CACHE = os.path.join(BUILD, "cache")
@@ -49,6 +51,24 @@ def check_music_clock():
                 bad.append(rel(PROJECT, p))
     if bad:
         sys.exit("get_playback_position() is about 1 second late on the web, use SongPlayer instead: " + ", ".join(bad))
+
+
+def check_template_classes():
+    with open(MISSING_CLASSES, encoding="utf-8") as fh:
+        missing = set(fh.read().split())
+    bad = []
+    for base in ("script", "source"):
+        for p in walk(PROJECT, base, (".gd", ".tscn", ".tres")):
+            with open(p, encoding="utf-8") as fh:
+                text = fh.read()
+            if p.endswith(".gd"):
+                text = re.sub(r'"(?:\\.|[^"\\\n])*"|#.*', "", text)
+                names = re.findall(r"(?<![.\w])[A-Z]\w+", text)
+            else:
+                names = re.findall(r'type="(\w+)"', text)
+            bad += [f"{name} in {rel(PROJECT, p)}" for name in sorted(set(names) & missing)]
+    if bad:
+        sys.exit("the small web engine does not have these classes (use another node, enable them in tools/web_template, or build with --stock-template):\n  " + "\n  ".join(bad))
 
 
 def drop_splash():
@@ -106,6 +126,18 @@ def add_exclusions(root, files):
     text = text[:m.start()] + m.group(1) + ", ".join(items) + m.group(3) + text[m.end():]
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
+
+
+def use_template(root, template):
+    path = os.path.join(root, "export_presets.cfg")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    preset = re.search(r'\[(preset\.\d+)\]\s+name="%s"' % PRESET_NAME, text)
+    start = text.index("[%s.options]" % preset.group(1))
+    head, options = text[:start], text[start:]
+    options = options.replace('custom_template/release=""', 'custom_template/release="%s"' % template, 1)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(head + options)
 
 
 def reencode_audio(root, files, rate, quality):
@@ -198,12 +230,19 @@ def main():
     ap.add_argument("--image-quality", type=float, default=0.8)
     ap.add_argument("--iterations", type=int, default=15)
     ap.add_argument("--no-optimize", action="store_true")
+    ap.add_argument("--stock-template", action="store_true")
     args = ap.parse_args()
     t0 = time.time()
 
     check_music_clock()
+    custom = os.path.exists(TEMPLATE) and not args.stock_template
+    if custom:
+        check_template_classes()
     print("1/5 stage copy")
     make_stage()
+    if custom:
+        use_template(STAGE, TEMPLATE)
+    print("    engine:", TEMPLATE if custom else "stock Godot template")
     if not args.no_optimize:
         print("2/5 optimize (stage only)")
         refs = collect_references(STAGE)

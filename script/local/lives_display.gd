@@ -339,6 +339,7 @@ func _play(stream: AudioStream, pitch: float) -> void:
 	player.stream = stream
 	player.pitch_scale = pitch
 	player.volume_db = volume_db
+	player.bus = GameSettings.SFX
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()

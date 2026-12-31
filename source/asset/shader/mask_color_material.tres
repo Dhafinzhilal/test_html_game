@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://source/asset/shader/mask_color.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="2_paper"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/paper = ExtResource("2_paper")
+shader_parameter/paper_color = Color(0.98, 0.96, 0.9, 1)

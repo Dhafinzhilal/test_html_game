@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/focus_card.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/which_cup.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/card.tres" id="art_card"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/card_front.tres" id="art_card_front"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
+
+[node name="FocusCard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "FOCUS ON THE STAR!"
+duration = 7.5
+grow_step = 2
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 0.8
+front_art = ExtResource("art_card_front")
+back_art = ExtResource("art_card")
+star_art = ExtResource("art_star")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/star_gazer.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/forgiveness.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/star.tres" id="art_star"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_1.tres" id="art_cloud_1"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_2.tres" id="art_cloud_2"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_3.tres" id="art_cloud_3"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_4.tres" id="art_cloud_4"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/cloud_5.tres" id="art_cloud_5"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/night.png" id="photo_night"]
+
+[node name="StarGazer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "GRAB THE STARS!"
+duration = 5.0
+grow_step = 2
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 0.8
+background_color = Color(0.45, 0.58, 0.84, 1)
+star_art = ExtResource("art_star")
+cloud_arts = Array[Texture2D]([ExtResource("art_cloud_1"), ExtResource("art_cloud_2"), ExtResource("art_cloud_3"), ExtResource("art_cloud_4"), ExtResource("art_cloud_5")])
+background = ExtResource("photo_night")

@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
+[ext_resource type="Script" path="res://script/local/sketch_button.gd" id="button"]
 
 [node name="GroupCleared" type="Control"]
 layout_mode = 3
@@ -78,13 +79,15 @@ theme_override_constants/separation = 40
 alignment = 1
 
 [node name="Retry" type="Button" parent="Buttons"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
 text = "RETRY"
+script = ExtResource("button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
 
 [node name="Menu" type="Button" parent="Buttons"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
 text = "MENU"
+script = ExtResource("button")
+fill_color = Color(0.7, 0.88, 0.97, 1)

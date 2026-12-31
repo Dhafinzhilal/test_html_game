@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/story_group/tutorial/microgame/shake_tree.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://source/asset/music/microgame/annoying.ogg" id="2_music"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/tree.tres" id="art_tree"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/apple.tres" id="art_apple"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/microgame/photo/field.png" id="photo_field"]
+
+[node name="ShakeTree" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+instruction = "SHAKE THE TREE!"
+duration = 6.0
+grow_step = 2
+music = ExtResource("2_music")
+after_win = 1
+after_lose = 1
+skip_time_left = 0.8
+tree_art = ExtResource("art_tree")
+fruit_art = ExtResource("art_apple")
+background = ExtResource("photo_field")

@@ -21,11 +21,15 @@
 [ext_resource type="Script" uid="uid://ynhoqso83wxy" path="res://script/story_group/tutorial/illustration_display.gd" id="illust_script"]
 [ext_resource type="Texture2D" uid="uid://b75n1vbibw3to" path="res://source/asset/story_group/tutorial/introduction.png" id="illust_tex"]
 [ext_resource type="Texture2D" uid="uid://b0yy3arwoo0jr" path="res://source/asset/story_group/tutorial/introduction_2.png" id="illust_tex_2"]
+[ext_resource type="Resource" path="res://source/data/story_group/tutorial/clock_preset.tres" id="clock_preset"]
+[ext_resource type="Texture2D" path="res://source/asset/story_group/tutorial/clock.png" id="clock_tex"]
 [ext_resource type="Script" uid="uid://capian82r01fh" path="res://script/local/lives_display.gd" id="lives_script"]
 [ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="paper_tex"]
 [ext_resource type="AudioStream" uid="uid://bi0vcuglvqnw3" path="res://source/asset/sfx/pop/pop_01.ogg" id="pop_sfx"]
 [ext_resource type="AudioStream" uid="uid://bg75or17qg1gh" path="res://source/asset/sfx/paper/rip_01.ogg" id="rip_sfx"]
 [ext_resource type="Texture2D" uid="uid://cv1l0v6m2j781" path="res://source/asset/character/sign_text.png" id="sign_tex"]
+[ext_resource type="Texture2D" path="res://source/asset/character/back/sign_text.png" id="sign_back_tex"]
+[ext_resource type="Material" path="res://source/asset/shader/paper_back_material.tres" id="back_mat"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sign_text_mat"]
 [ext_resource type="Theme" uid="uid://hevyufc73vtb" path="res://source/asset/ui/sketch_theme.tres" id="sign_theme"]
 [ext_resource type="Material" uid="uid://bp3l4tbdt2k3l" path="res://source/asset/shader/sketch_sprite_material.tres" id="sketch_mat"]
@@ -1721,6 +1725,12 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("sign_tex")
 offset = Vector2(11, -72)
 
+[node name="Back" type="Sprite2D" parent="Stage/Rig/HandRight/Sign"]
+show_behind_parent = true
+material = ExtResource("back_mat")
+texture = ExtResource("sign_back_tex")
+offset = Vector2(11, -72)
+
 [node name="Score" type="Label" parent="Stage/Rig/HandRight/Sign" unique_id=172886499]
 material = ExtResource("sign_text_mat")
 offset_left = -87.0
@@ -1805,12 +1815,12 @@ visible = false
 material = ExtResource("illust_mat")
 position = Vector2(1120, 400)
 scale = Vector2(2.6, 2.6)
-texture = ExtResource("illust_tex")
+texture = ExtResource("clock_tex")
 region_enabled = true
-region_rect = Rect2(185, 137, 65, 82)
+region_rect = Rect2(149, 125, 65, 82)
 script = ExtResource("3_83drb")
-preset = ExtResource("illust_preset")
-part = "clock"
+preset = ExtResource("clock_preset")
+part = "clock_1"
 
 [node name="Question" type="Sprite2D" parent="Illustration" unique_id=696953572]
 visible = false

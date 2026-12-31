@@ -5,7 +5,7 @@
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
-first_screen_path = "res://source/scene/menu/test_menu.tscn"
+first_screen_path = "res://source/scene/menu/main_menu.tscn"
 
 [node name="ScreenHost" type="Control" parent="."]
 layout_mode = 3

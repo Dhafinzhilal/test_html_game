@@ -1,7 +1,7 @@
 extends Control
 
 const GAME_PATH := "res://source/scene/game.tscn"
-const LAUNCHER_PATH := "res://source/scene/menu/microgame_launcher.tscn"
+const MENU_PATH := "res://source/scene/menu/main_menu.tscn"
 
 @export var title := "CLEARED!"
 @export var title_color := SketchStyle.GREEN
@@ -22,4 +22,4 @@ func _retry() -> void:
 	SceneManager.go_to(load(GAME_PATH), TransitionConfig.dynamic_fade(0.5))
 
 func _menu() -> void:
-	SceneManager.go_to(load(LAUNCHER_PATH), TransitionConfig.dynamic_fade(0.5))
+	SceneManager.go_to(load(MENU_PATH), TransitionConfig.dynamic_fade(0.5))

@@ -2,6 +2,7 @@ extends Control
 
 const GROUP_PATH := "res://source/data/story_group/tutorial/story_settings.tres"
 const GAME_PATH := "res://source/scene/game.tscn"
+const MENU_PATH := "res://source/scene/menu/main_menu.tscn"
 const MIN_ROUNDS := 1
 const MAX_ROUNDS := 20
 
@@ -25,6 +26,7 @@ func _ready() -> void:
 	_mode_button.pressed.connect(_toggle_mode)
 	_boss_button.pressed.connect(_toggle_boss)
 	$Panel/Rows/StartButton.pressed.connect(_start)
+	$Back.pressed.connect(_back)
 	_refresh()
 
 func _change_rounds(step: int) -> void:
@@ -50,6 +52,9 @@ func _refresh() -> void:
 		_info.text = "Endless: random microgames until all 4 lives are gone."
 	else:
 		_info.text = "Story: about %d rounds (%d normal, a special every %d, boss %s)." % [total, _rounds, _group.special_every, "on" if _boss else "off"]
+
+func _back() -> void:
+	SceneManager.go_to(load(MENU_PATH), TransitionConfig.dynamic_fade())
 
 func _start() -> void:
 	var group := _group.duplicate() as GroupData

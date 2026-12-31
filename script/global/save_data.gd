@@ -3,19 +3,23 @@ extends RefCounted
 
 const PATH := "user://save.cfg"
 
-static var _memory := {}
+static var _file: ConfigFile
+
+static func get_value(section: String, key: String, default: Variant) -> Variant:
+	return _open().get_value(section, key, default)
+
+static func set_value(section: String, key: String, value: Variant) -> void:
+	_open().set_value(section, key, value)
+	_file.save(PATH)
 
 static func get_flag(key: String, default := false) -> bool:
-	if _memory.has(key):
-		return _memory[key]
-	var config := ConfigFile.new()
-	if config.load(PATH) == OK:
-		return config.get_value("flags", key, default)
-	return default
+	return get_value("flags", key, default)
 
 static func set_flag(key: String, value: bool) -> void:
-	_memory[key] = value
-	var config := ConfigFile.new()
-	config.load(PATH)
-	config.set_value("flags", key, value)
-	config.save(PATH)
+	set_value("flags", key, value)
+
+static func _open() -> ConfigFile:
+	if _file == null:
+		_file = ConfigFile.new()
+		_file.load(PATH)
+	return _file

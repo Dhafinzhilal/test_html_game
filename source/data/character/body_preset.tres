@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://3vlbuyfqx01t" path="res://script/global/atlas_preset.gd" id="1_preset"]
 [ext_resource type="Script" uid="uid://c1mfjtg2jb61u" path="res://script/global/atlas_part.gd" id="2_part"]
 [ext_resource type="Texture2D" uid="uid://bpbgbrkejm6mf" path="res://source/asset/character/body.png" id="3_texture"]
+[ext_resource type="Texture2D" uid="uid://dsoeqjys4dg64" path="res://source/asset/character/back/body.png" id="4_back"]
 
 [sub_resource type="Resource" id="Part_body"]
 script = ExtResource("2_part")
@@ -12,4 +13,5 @@ region = Rect2(0, 0, 256, 256)
 [resource]
 script = ExtResource("1_preset")
 texture = ExtResource("3_texture")
+back = ExtResource("4_back")
 parts = Array[ExtResource("2_part")]([SubResource("Part_body")])

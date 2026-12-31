@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://source/asset/ui/sketch_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://cmhdc6xj6cscy" path="res://source/asset/ui/paper_bg.jpg" id="3_paper"]
 [ext_resource type="Material" uid="uid://b1gum0327ey5p" path="res://source/asset/shader/sketch_text_material.tres" id="sketch_text"]
+[ext_resource type="Script" path="res://script/local/sketch_button.gd" id="button"]
 
 [sub_resource type="StyleBoxEmpty" id="Empty"]
 
@@ -38,7 +39,7 @@ anchor_right = 1.0
 offset_top = 40.0
 offset_bottom = 140.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 84
+theme_override_font_sizes/font_size = 64
 text = "MICROGAME TEST"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -76,10 +77,11 @@ layout_mode = 2
 text = "Mode"
 
 [node name="ModeButton" type="Button" parent="Panel/Rows/ModeRow"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 text = "STORY"
+script = ExtResource("button")
+fill_color = Color(0.7, 0.88, 0.97, 1)
 
 [node name="RoundsRow" type="HBoxContainer" parent="Panel/Rows"]
 layout_mode = 2
@@ -91,10 +93,11 @@ layout_mode = 2
 text = "Rounds"
 
 [node name="Minus" type="Button" parent="Panel/Rows/RoundsRow"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "-"
+script = ExtResource("button")
+fill_color = Color(0.7, 0.88, 0.97, 1)
 
 [node name="Value" type="Label" parent="Panel/Rows/RoundsRow"]
 material = ExtResource("sketch_text")
@@ -105,10 +108,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Plus" type="Button" parent="Panel/Rows/RoundsRow"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "+"
+script = ExtResource("button")
+fill_color = Color(0.7, 0.88, 0.97, 1)
 
 [node name="BossRow" type="HBoxContainer" parent="Panel/Rows"]
 layout_mode = 2
@@ -120,16 +124,18 @@ layout_mode = 2
 text = "Boss"
 
 [node name="BossButton" type="Button" parent="Panel/Rows/BossRow"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 text = "ON"
+script = ExtResource("button")
+fill_color = Color(0.7, 0.88, 0.97, 1)
 
 [node name="StartButton" type="Button" parent="Panel/Rows"]
-material = ExtResource("sketch_text")
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 text = "START"
+script = ExtResource("button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
 
 [node name="Info" type="Label" parent="."]
 material = ExtResource("sketch_text")
@@ -145,3 +151,14 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+custom_minimum_size = Vector2(220, 88)
+layout_mode = 1
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 252.0
+offset_bottom = 116.0
+text = "BACK"
+script = ExtResource("button")
+fill_color = Color(0.99, 0.86, 0.4, 1)
